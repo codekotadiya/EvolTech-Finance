@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EvolTech — Financial Position & Distribution Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0e1a;
+    --paper: #f5f1e8;
+    --paper-2: #ebe5d4;
+    --accent: #c2410c;
+    --accent-2: #92400e;
+    --green: #166534;
+    --red: #991b1b;
+    --muted: #57534e;
+    --line: #1c1917;
+    --gold: #ca8a04;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Fraunces', serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 32px 24px;
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(194, 65, 12, 0.06), transparent 50%),
+      radial-gradient(circle at 80% 100%, rgba(22, 101, 52, 0.05), transparent 50%);
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand { font-family: 'Fraunces', serif; }
+  .brand-mark {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .brand-name {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .brand-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .header-meta {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .header-meta strong { color: var(--ink); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    background: transparent;
+    border: none;
+    padding: 14px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-counter {
+    font-size: 9px;
+    color: var(--accent);
+    margin-right: 8px;
+    vertical-align: top;
+  }
+
+  /* Panels */
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section title */
+  .section-title {
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-2);
+    margin-bottom: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.2;
+  }
+
+  /* Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Card */
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--ink);
+    padding: 24px 26px;
+    position: relative;
+  }
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .card-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Statement table */
+  .statement {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .statement td {
+    padding: 7px 0;
+    border-bottom: 1px dotted rgba(28, 25, 23, 0.2);
+  }
+  .statement td:last-child {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .statement tr.indent td:first-child { padding-left: 16px; color: var(--muted); }
+  .statement tr.indent-2 td:first-child { padding-left: 32px; color: var(--muted); font-size: 13px; }
+  .statement tr.subtotal td {
+    border-top: 1px solid var(--ink);
+    border-bottom: none;
+    font-weight: 600;
+    padding-top: 9px;
+  }
+  .statement tr.total td {
+    border-top: 2px solid var(--ink);
+    border-bottom: 3px double var(--ink);
+    font-weight: 700;
+    padding: 11px 0;
+    font-size: 15px;
+  }
+  .statement tr.adjusted td {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .statement tr.adjusted td:last-child::before {
+    content: '◆ ';
+    color: var(--accent);
+    font-style: normal;
+  }
+  .negative { color: var(--red); }
+  .positive { color: var(--green); }
+
+  /* Big number stat */
+  .stat-big {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 8px 0 6px;
+  }
+  .stat-big.accent { color: var(--accent); }
+  .stat-big.green { color: var(--green); }
+  .stat-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.5;
+  }
+  .stat-divider {
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.15;
+    margin: 18px 0;
+  }
+
+  /* Notes */
+  .notes-list { list-style: none; }
+  .notes-list li {
+    padding: 10px 0 10px 22px;
+    font-size: 13px;
+    line-height: 1.5;
+    border-bottom: 1px dotted rgba(28, 25, 23, 0.15);
+    position: relative;
+  }
+  .notes-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 13px;
+  }
+  .notes-list li:last-child { border-bottom: none; }
+  .notes-list strong { font-weight: 600; }
+
+  /* Currency toggle */
+  .currency-toggle {
+    display: inline-flex;
+    border: 1px solid var(--ink);
+    background: var(--paper-2);
+  }
+  .ccy-btn {
+    background: transparent;
+    border: none;
+    padding: 4px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .ccy-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .ccy-btn:not(.active):hover {
+    color: var(--ink);
+  }
+
+  /* Comparison cards (Tab 2) */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; } }
+
+  .scenario {
+    border: 2px solid var(--ink);
+    padding: 28px;
+    background: var(--paper-2);
+    position: relative;
+  }
+  .scenario.recommended {
+    background: linear-gradient(135deg, var(--paper-2) 0%, #e8dfc8 100%);
+    border-color: var(--green);
+  }
+  .scenario.recommended::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: -11px;
+    right: 20px;
+    background: var(--green);
+    color: var(--paper);
+    padding: 4px 12px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .scenario.tax-only {
+    border-color: var(--gold);
+  }
+  .scenario.tax-only::before {
+    content: 'TAX MODEL ONLY';
+    position: absolute;
+    top: -11px;
+    right: 20px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 4px 12px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .scenario.avoid {
+    border-color: var(--red);
+  }
+  .scenario.avoid::before {
+    content: 'AVOID';
+    position: absolute;
+    top: -11px;
+    right: 20px;
+    background: var(--red);
+    color: var(--paper);
+    padding: 4px 12px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .scenario-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .scenario-title {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .scenario-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .scenario-tagline {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 22px;
+  }
+
+  /* Year breakdown for 3-year scenario */
+  .year-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .year-pill {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 10px;
+    text-align: center;
+  }
+  .year-pill-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .year-pill-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Tax breakdown */
+  .tax-breakdown {
+    margin: 0 0 18px;
+  }
+  .tax-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px dotted rgba(28, 25, 23, 0.18);
+  }
+  .tax-line .label { color: var(--ink); }
+  .tax-line .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+  .tax-line.zero .value { color: var(--green); }
+  .tax-line.total {
+    border-top: 2px solid var(--ink);
+    border-bottom: 3px double var(--ink);
+    padding: 12px 0;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .tax-line.subtle { color: var(--muted); font-size: 13px; }
+  .tax-line.subtle .value { color: var(--muted); }
+
+  .net-result {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .net-result-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--paper-2);
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+  .net-result-value {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .net-result-effective {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--paper-2);
+    opacity: 0.7;
+    margin-top: 8px;
+  }
+
+  /* Verdict */
+  .verdict {
+    border: 2px solid var(--ink);
+    padding: 28px 32px;
+    background: var(--paper-2);
+    margin-bottom: 24px;
+  }
+  .verdict-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .verdict-headline {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .verdict-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .verdict-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .verdict-body strong { color: var(--ink); font-weight: 600; }
+
+  /* Split distribution */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .split-card {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 14px 16px;
+  }
+  .split-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .split-value {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Strategy action plan */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .strategy-grid { grid-template-columns: 1fr; } }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .timeline { grid-template-columns: 1fr; } }
+
+  .timeline-item {
+    border: 1px solid var(--ink);
+    background: var(--paper-2);
+    padding: 18px;
+    min-height: 180px;
+  }
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .timeline-title {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .timeline-copy {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .guardrail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .guardrail-grid { grid-template-columns: 1fr; } }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .pill {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    padding: 7px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pill.good { border-color: var(--green); color: var(--green); }
+  .pill.warn { border-color: var(--red); color: var(--red); }
+
+  .role-matrix td:first-child {
+    font-weight: 600;
+  }
+  .role-matrix td:last-child {
+    text-align: left;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .source-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    line-height: 1.7;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    margin-top: 40px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    line-height: 1.7;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">— File No. ETS-2026 / 04.30 —</div>
+      <h1 class="brand-name">Evolution Tech Solutions <em>Inc.</em></h1>
+    </div>
+    <div class="header-meta">
+      <div><strong>POSITION & STRATEGY</strong></div>
+      <div>As of April 30, 2026</div>
+      <div style="margin-top:8px; display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+        <span style="font-size:10px; letter-spacing:0.15em; color:var(--muted);">DISPLAY</span>
+        <div class="currency-toggle">
+          <button class="ccy-btn" data-ccy="CAD">CAD</button>
+          <button class="ccy-btn active" data-ccy="USD">USD</button>
+        </div>
+      </div>
+      <div style="margin-top:6px; font-size:9px; color:var(--muted);">FX: 1 CAD = 0.73 USD · 1 USD = 1.37 CAD</div>
+    </div>
+  </header>
+
+  <!-- Currency context strip -->
+  <div class="no-convert" style="background:var(--paper-2); border:1px solid var(--ink); padding:12px 18px; margin-bottom:24px; font-size:12px; line-height:1.5;">
+    <strong style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--accent);">CURRENCY:</strong>
+    <span style="color:var(--muted);">Display defaults to <strong>USD</strong>. EvolTech is a Canadian corp — its income, retained earnings, dividends, and Canadian withholding tax are natively <strong>CAD</strong>. Husband's W2 (US$148,000), Kunjara Labs LLC, US federal taxes, FICA, NIIT, and Texas state tax are natively <strong>USD</strong>. Click the toggle in the header to flip all displayed amounts. FX rate: 1 CAD = 0.73 USD (1 USD = 1.37 CAD).</span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="overview" role="tab"><span class="tab-counter">01</span>Overview</button>
+    <button class="tab" data-panel="balance" role="tab"><span class="tab-counter">02</span>Balance Sheet</button>
+    <button class="tab" data-panel="distribution" role="tab"><span class="tab-counter">03</span>Distribution Scenarios</button>
+    <button class="tab" data-panel="texascorp" role="tab"><span class="tab-counter">04</span>Texas Corp Strategy</button>
+    <button class="tab" data-panel="wealth" role="tab"><span class="tab-counter">05</span>Wealth Plan</button>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- TAB 1: OVERVIEW                              -->
+  <!-- ============================================ -->
+  <section class="panel active no-convert" id="panel-overview">
+
+    <div class="verdict">
+      <div class="verdict-label">— SITUATION SNAPSHOT —</div>
+      <div class="verdict-headline">Cross-border family with Canadian corp, transitioning <em>TN → H-1B</em>, building wealth via public markets.</div>
+      <div class="verdict-body">
+        A US-resident Canadian-citizen couple in Austin, Texas, owns a Canadian corporation (<strong>EvolTech</strong>) and a recently-formed Texas LLC (<strong>Kunjara Labs</strong>). The husband is on TN visa transitioning to H-1B in October 2026; the wife holds TD status with no work authorization. Strategy must balance visa compliance, cross-border tax efficiency, and long-term wealth accumulation through public market investing — not real estate, not active business operation.
+      </div>
+    </div>
+
+    <!-- Family Profile -->
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <div class="card-label">Husband</div>
+        <table class="statement" style="font-size:13px;">
+          <tr><td>Citizenship</td><td>Canadian</td></tr>
+          <tr><td>US tax status</td><td>Resident alien (MFJ)</td></tr>
+          <tr><td>Current visa</td><td>TN (employer-specific)</td></tr>
+          <tr><td>Future visa</td><td>H-1B starting Oct 2026</td></tr>
+          <tr><td>W2 income</td><td>US$148,000</td></tr>
+          <tr><td>EvolTech ownership</td><td>51%</td></tr>
+          <tr><td>Kunjara Labs LLC</td><td>100% (sole member)</td></tr>
+        </table>
+        <div class="pill-row" style="margin-top:14px;">
+          <span class="pill warn">Employer-specific work auth</span>
+          <span class="pill">Sole breadwinner</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Wife</div>
+        <table class="statement" style="font-size:13px;">
+          <tr><td>Citizenship</td><td>Canadian</td></tr>
+          <tr><td>US tax status</td><td>Resident alien (MFJ)</td></tr>
+          <tr><td>Canadian tax status</td><td>Canadian tax resident</td></tr>
+          <tr><td>Current visa</td><td>TD (dependent, no work auth)</td></tr>
+          <tr><td>Future visa</td><td>H-4 (after husband's H-1B)</td></tr>
+          <tr><td>W2 income</td><td>$0 (no work auth)</td></tr>
+          <tr><td>EvolTech ownership</td><td>49%</td></tr>
+        </table>
+        <div class="pill-row" style="margin-top:14px;">
+          <span class="pill warn">Dual tax resident (US + Canada)</span>
+          <span class="pill">No US work auth</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entities -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">Business Entities</div>
+      <table class="statement role-matrix" style="font-size:13px;">
+        <tr style="border-bottom:1px solid var(--ink);">
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Entity</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Status & Plan</td>
+        </tr>
+        <tr>
+          <td><strong>EvolTech</strong><br/><span style="font-size:11px; color:var(--muted);">Evolution Tech Solutions Inc.<br/>Canadian corp</span></td>
+          <td>
+            Active Canadian corp providing tech consulting services. Husband 51% / Wife 49%. Currently <strong>non-CCPC</strong> (US-resident-controlled) → 26% Cdn fed corp tax, no small business deduction. <strong>CFC under US rules</strong> → Form 5471 required annually. Distributable retained earnings: <strong>CA$282,005</strong>. <strong>Plan: distribute, then wind down by 2027-2028 if no Canadian operations remain.</strong>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Kunjara Labs LLC</strong><br/><span style="font-size:11px; color:var(--muted);">Texas SMLLC<br/>Filed Dec 23, 2025</span></td>
+          <td>
+            Single-member LLC, husband sole owner. Default federal treatment: <strong>disregarded entity</strong> (Schedule C reporting). 2025 invoice from Kunjara to EvolTech: CA$140,000 (already booked, on 2025 Schedule C). 2026 planned invoice (CA$160,000) <strong>cancelled — visa-incompatible</strong>. <strong>Plan: freeze, dissolve in 2026 or 2027.</strong>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Personal Brokerage</strong><br/><span style="font-size:11px; color:var(--muted);">Joint taxable account</span></td>
+          <td>
+            Future home for surplus cash after EvolTech distribution. Holds long-term US-listed index funds. Taxed at long-term capital gains rates (15-20%) on disposition. <strong>Plan: build into primary wealth-accumulation vehicle.</strong>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Tax-Advantaged Accounts</strong><br/><span style="font-size:11px; color:var(--muted);">401(k), Roth IRA, HSA</span></td>
+          <td>
+            Max all available accounts before deploying to taxable brokerage. 2026 limits: 401(k) $24,500, Backdoor Roth $7,500/spouse, HSA $8,550 family if HDHP-eligible, Mega Backdoor Roth up to ~$45K if employer plan supports.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Constraints -->
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="card" style="border-color:var(--red); border-width:1px;">
+        <div class="card-label" style="color:var(--red);">⚠ Visa Constraints</div>
+        <ul class="notes-list">
+          <li><strong>TN visa:</strong> Authorizes work for one specific US employer only. <strong>Self-employment or working for own LLC may violate status.</strong></li>
+          <li><strong>TD visa (wife):</strong> Zero work authorization. Cannot be on payroll, perform services, or generate Schedule C income.</li>
+          <li><strong>H-1B (Oct 2026):</strong> Also employer-specific. Passive ownership of LLC permitted, but providing services to your own entity is restricted.</li>
+          <li><strong>H-4 (wife after H-1B):</strong> No work auth alone. H-4 EAD requires approved I-140 (typically takes years).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Tax Constraints</div>
+        <ul class="notes-list">
+          <li><strong>Worldwide income:</strong> US tax residents file Form 1040 on global income. Wife also has Canadian tax filing obligation as dual resident.</li>
+          <li><strong>CFC rules:</strong> EvolTech is a Controlled Foreign Corporation. <strong>Form 5471 required annually for both shareholders.</strong> $10,000+ penalty per missed year per shareholder.</li>
+          <li><strong>GILTI tax:</strong> Applies to CFC income. <strong>High-tax exception</strong> available since Cdn 26% &gt; 18.9% threshold.</li>
+          <li><strong>Subpart F:</strong> If EvolTech invests retained cash in markets, generates Subpart F passive inclusions taxed currently at US ordinary rates.</li>
+          <li><strong>Treaty WHT:</strong> 15% on Cdn dividends (with W-8BEN); FTC mostly offsets US fed tax on dividend.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Structural Constraints</div>
+        <ul class="notes-list">
+          <li><strong>Non-CCPC status:</strong> EvolTech doesn't get small business deduction → 26% federal corp tax (full general rate).</li>
+          <li><strong>PHC tax trap:</strong> Closely-held US C-corp + 60%+ passive income → 20% PHC tax on top of 21% corp tax = ~41% effective.</li>
+          <li><strong>Accumulated Earnings Tax:</strong> 20% additional tax on retained earnings &gt; $250K without documented business need.</li>
+          <li><strong>No real estate experience:</strong> Real estate strategies (E-2, BRRRR, fixer-upper) explicitly off the table.</li>
+          <li><strong>Texas residency:</strong> Eliminates state income tax — material benefit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Immigration Timeline -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">Immigration Path — Past, Present, Future</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Past</div>
+          <div class="timeline-title">TN Status</div>
+          <div class="timeline-copy">
+            Husband entered US on TN visa for current employer. Wife joined as TD dependent. EvolTech continued operating from Canada with husband as service provider. 2025 Kunjara LLC formation enabled invoice from EvolTech as Schedule C income.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Now (2026)</div>
+          <div class="timeline-title">TN → H-1B Transition</div>
+          <div class="timeline-copy">
+            H-1B petition pending or approved for October 2026 start. Wife will transition TD → H-4. <strong>Current decision point:</strong> distribute EvolTech RE in 2026, freeze Kunjara Labs LLC, avoid 2026 invoice.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Oct 2026</div>
+          <div class="timeline-title">H-1B Active</div>
+          <div class="timeline-copy">
+            Husband works only for H-1B employer. Wife on H-4 has no work authorization (until I-140 approved enables H-4 EAD). Passive ownership of EvolTech and Kunjara Labs continues.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2027-2030+</div>
+          <div class="timeline-title">Long-term Pathway</div>
+          <div class="timeline-copy">
+            <strong>Primary path:</strong> H-1B renewal + employer-sponsored green card (EB-2/EB-3). <strong>Alt paths:</strong> EB-1/O-1 (extraordinary ability), EB-5 ($800K-1.05M investment), or E-2 treaty investor (wife's Canadian citizenship makes this available, but real estate not pursued).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Future Immigration Options -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">Future Visa Options Considered & Status</div>
+      <table class="statement role-matrix" style="font-size:13px;">
+        <tr style="border-bottom:1px solid var(--ink);">
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Path</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Eligibility / Status</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">Decision</td>
+        </tr>
+        <tr>
+          <td><strong>H-1B + EB-2/EB-3 GC</strong></td>
+          <td>Standard tech-worker path. Employer sponsors I-140 + adjustment of status. Wife gets H-4 EAD after I-140 approval.</td>
+          <td style="text-align:right;"><span class="pill good">Primary path</span></td>
+        </tr>
+        <tr>
+          <td><strong>E-2 (wife-led)</strong></td>
+          <td>Wife is Canadian citizen → eligible. Requires substantial investment in active US enterprise. Husband would be passive ≤49% owner.</td>
+          <td style="text-align:right;"><span class="pill">Available, not pursued</span></td>
+        </tr>
+        <tr>
+          <td><strong>EB-5 Investor GC</strong></td>
+          <td>Direct path to green card. Requires $800K-1.05M investment + 10 jobs created within 2 years.</td>
+          <td style="text-align:right;"><span class="pill">Capital prohibitive</span></td>
+        </tr>
+        <tr>
+          <td><strong>EB-1 / O-1</strong></td>
+          <td>Extraordinary ability path. High evidentiary bar (publications, awards, recognition).</td>
+          <td style="text-align:right;"><span class="pill">Future option</span></td>
+        </tr>
+        <tr>
+          <td><strong>H-4 EAD (wife)</strong></td>
+          <td>Available after husband's I-140 approval. Allows wife to work for any US employer.</td>
+          <td style="text-align:right;"><span class="pill good">Track this</span></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Tax Strategy Objectives -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">Tax Strategy Objectives (Ranked)</div>
+      <table class="statement" style="font-size:13px;">
+        <tr style="border-bottom:1px solid var(--ink);">
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); width:40px;">#</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Objective</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Why It Matters</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent);">1</strong></td>
+          <td><strong>Visa-safe income structure</strong></td>
+          <td>No Schedule C / self-employment / active LLC operations that conflict with TN/H-1B status. Status violation risks denial of future petitions, removal proceedings, and bars on re-entry.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent);">2</strong></td>
+          <td><strong>Compliance — avoid penalties</strong></td>
+          <td>File Form 5471 annually for EvolTech ownership ($10K+ penalty/year if missed). GILTI HTE election. Foreign tax credit. W-8BEN for treaty WHT rate. Schedule C for 2025 Kunjara $140K invoice.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent);">3</strong></td>
+          <td><strong>Repatriate EvolTech retained earnings efficiently</strong></td>
+          <td>Move CA$282,005 to personal accounts at minimum tax friction. Use 15% Cdn treaty WHT + FTC to avoid double tax. Spread across years if NIIT exposure significant.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent);">4</strong></td>
+          <td><strong>Avoid tax traps</strong></td>
+          <td>Don't trigger PHC tax (~41% effective on closely-held C-corp passive income). Don't trigger AET (20% on excessive accumulation). Avoid Subpart F by keeping EvolTech cash uninvested or distributed.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent);">5</strong></td>
+          <td><strong>Maximize tax-advantaged retirement savings</strong></td>
+          <td>Max 401(k) ($24,500), Backdoor Roth ($7,500 each), HSA ($8,550), Mega Backdoor Roth (up to ~$45K) where available. Total shelter potential: ~$93K/year tax-deferred or tax-free growth.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent);">6</strong></td>
+          <td><strong>Deploy surplus to long-term wealth growth</strong></td>
+          <td>Personal taxable brokerage in broad-market index funds. Hold long-term for 15-20% LTCG (vs 21% corp tax + 20% PHC). Step-up in basis at death for estate planning.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent);">7</strong></td>
+          <td><strong>Wind down redundant entities</strong></td>
+          <td>Freeze Kunjara Labs (eliminate Schedule C exposure). Wind down EvolTech if no Canadian operations remain (eliminate ongoing Form 5471, 26% Cdn corp tax, FX exposure, dual-jurisdiction compliance burden).</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Strategic Decisions Summary -->
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+      <div class="card" style="border-color:var(--green); border-width:2px;">
+        <div class="card-label" style="color:var(--green);">✓ Decisions Made</div>
+        <ul class="notes-list">
+          <li><strong>Distribute EvolTech retained earnings</strong> in 2026 (lump sum or 3-year spread — see Tab 03).</li>
+          <li><strong>Cancel 2026 Kunjara invoice</strong> ($160K CAD planned, not happening).</li>
+          <li><strong>Freeze Kunjara Labs LLC</strong>, plan dissolution in 2026/2027.</li>
+          <li><strong>No real estate strategy</strong> (no E-2, no BRRRR, no fixer-upper).</li>
+          <li><strong>No C-corp election</strong> for Kunjara Labs (PHC trap).</li>
+          <li><strong>Public market investing</strong> via personal taxable brokerage + tax-advantaged accounts.</li>
+          <li><strong>Texas residency maintained</strong> — $0 state tax.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-label">⏳ Open Questions for Cross-Border CPA</div>
+        <ul class="notes-list">
+          <li><strong>Wife's Canadian tax exposure:</strong> Dual residency complications. Treaty tie-breaker. FTC for Canadian taxes paid.</li>
+          <li><strong>2025 return timing:</strong> Kunjara $140K Schedule C income — quarterly estimated payments past Apr 15 deadline; calculate underpayment penalties.</li>
+          <li><strong>Optimal distribution timing:</strong> Lump sum 2026 vs 3-year spread (Tab 03 modeling).</li>
+          <li><strong>EvolTech wind-down mechanics:</strong> Liquidating dividend treatment, capital gains vs ordinary, deemed disposition rules.</li>
+          <li><strong>H-1B ownership compliance:</strong> Confirm passive ownership of EvolTech + dormant Kunjara Labs is acceptable on H-1B.</li>
+          <li><strong>Form 5471 for prior years:</strong> Verify all prior years filed; if missed, evaluate Streamlined Filing Compliance Procedures.</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- TAB 2: ADJUSTED BALANCE SHEET                -->
+  <!-- ============================================ -->
+  <section class="panel" id="panel-balance" data-ccy="CAD">
+
+    <div class="grid-3">
+      <!-- Statement -->
+      <div class="card">
+        <div class="card-label">Statement of Financial Position — Adjusted</div>
+
+        <table class="statement">
+          <tr><td colspan="2" style="font-weight:600; padding-top:4px; padding-bottom:8px; font-size:15px;">Assets</td></tr>
+          <tr class="indent"><td>Checking (3241)</td><td>$244,311</td></tr>
+          <tr class="indent adjusted"><td>Cash held at IBKR — uninvested</td><td>$99,000</td></tr>
+          <tr class="indent"><td>Accounts Receivable</td><td>$71,597</td></tr>
+          <tr class="subtotal"><td>Total Current Assets</td><td>$414,908</td></tr>
+          <tr class="indent"><td>Property, plant & equipment (net)</td><td>$5,242</td></tr>
+          <tr class="subtotal"><td>Total Non-Current Assets</td><td>$5,242</td></tr>
+          <tr class="total"><td>Total Assets</td><td>$420,150</td></tr>
+
+          <tr><td colspan="2" style="font-weight:600; padding-top:18px; padding-bottom:8px; font-size:15px;">Liabilities</td></tr>
+          <tr class="indent adjusted"><td>Accounts Payable — reclassified to revenue</td><td>$0</td></tr>
+          <tr class="indent"><td>Credit Card</td><td>$192</td></tr>
+          <tr class="indent"><td>Accrued Liabilities</td><td>$1,100</td></tr>
+          <tr class="indent"><td>Due to Shareholder</td><td>$25</td></tr>
+          <tr class="indent"><td>GST/HST Payable</td><td>$15,956</td></tr>
+          <tr class="indent adjusted"><td>Provision for 2026 corp tax (recalc)</td><td>$61,673</td></tr>
+          <tr class="total"><td>Total Liabilities</td><td>$78,946</td></tr>
+
+          <tr><td colspan="2" style="font-weight:600; padding-top:18px; padding-bottom:8px; font-size:15px;">Equity</td></tr>
+          <tr class="indent"><td>Retained Earnings (prior years)</td><td>$165,673</td></tr>
+          <tr class="indent adjusted"><td>Net Income 2026 — adjusted, post-tax</td><td>$175,532</td></tr>
+          <tr class="total"><td>Total Equity (Distributable RE)</td><td>$341,205</td></tr>
+
+          <tr class="total" style="border-top:3px double var(--ink); border-bottom:3px double var(--ink);"><td>Total Liabilities + Equity</td><td>$420,150</td></tr>
+        </table>
+      </div>
+
+      <!-- Distributable cash -->
+      <div class="card">
+        <div class="card-label">Distributable</div>
+        <div style="font-size:14px; line-height:1.5; margin-bottom:16px;">After all corporate taxes, the equity available to flow to shareholders.</div>
+        <div class="stat-big accent">$341,205</div>
+        <div class="stat-sub">Total Retained Earnings<br/>available for dividend</div>
+
+        <div class="stat-divider"></div>
+
+        <div class="card-label" style="margin-bottom:10px;">Composition</div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px dotted rgba(28,25,23,0.2);">
+          <span>Prior years RE</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:500;">$165,673</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0;">
+          <span>2026 net (post-corp-tax)</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:500;">$175,532</span>
+        </div>
+      </div>
+
+      <!-- 2026 Income recalc -->
+      <div class="card">
+        <div class="card-label">2026 Income — Recalculated</div>
+        <div style="font-size:14px; line-height:1.5; margin-bottom:16px;">Pre-tax income now includes the $140K reclassified from Accounts Payable.</div>
+
+        <table class="statement" style="font-size:13px;">
+          <tr><td>Net income (recorded)</td><td>$97,205</td></tr>
+          <tr class="adjusted"><td>+ A/P → Revenue reclass</td><td>$140,000</td></tr>
+          <tr class="subtotal"><td>Adjusted pre-tax</td><td>$237,205</td></tr>
+          <tr class="indent"><td>Canadian corp tax @ 26%</td><td class="negative">-$61,673</td></tr>
+          <tr class="total"><td>2026 after-tax income</td><td>$175,532</td></tr>
+        </table>
+
+        <div class="stat-divider"></div>
+
+        <div class="card-label" style="margin-bottom:8px;">Effective corporate rate</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">26.00%</div>
+        <div class="stat-sub" style="margin-top:4px;">Non-CCPC general rate.<br/>Small business deduction unavailable.</div>
+      </div>
+    </div>
+
+    <!-- Adjustments & Notes -->
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <div class="card-label">Adjustments Applied</div>
+        <ul class="notes-list">
+          <li><strong>$140,000 A/P → Revenue.</strong> Reclassified from Accounts Payable to 2026 revenue. Triggers $36,400 additional Canadian corp tax (already booked above).</li>
+          <li><strong>$99,000 IBKR cash.</strong> Confirmed sitting uninvested in IBKR brokerage cash. Treated as cash equivalent — no Subpart F passive income exposure.</li>
+          <li><strong>Provision for income tax.</strong> Re-stated from $(1) to $61,673 to reflect adjusted 2026 corp tax liability.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Items Requiring Action</div>
+        <ul class="notes-list">
+          <li><strong>GST/HST $15,956 payable</strong> — confirm remittance schedule with CRA.</li>
+          <li><strong>Form 5471 (US)</strong> — required annually for both shareholders. $10,000+ penalty for non-filing.</li>
+          <li><strong>GILTI high-tax exception</strong> — elect on 2026 return to shield retained earnings from US tax.</li>
+          <li><strong>W-8BEN on file with EvolTech</strong> — required to obtain 15% treaty withholding rate (vs. 25% statutory).</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- TAB 2: DISTRIBUTION SCENARIOS                -->
+  <!-- ============================================ -->
+  <section class="panel" id="panel-distribution" data-ccy="USD">
+
+    <div class="verdict">
+      <div class="verdict-label">— THE BOTTOM LINE —</div>
+      <div class="verdict-headline">Spreading dividends across <em>three years</em> saves roughly <em class="no-convert">$3,947 USD</em> versus a lump sum.</div>
+      <div class="verdict-body no-convert">
+        Both scenarios distribute the full <strong>CA$282,005</strong> (US$205,864 at 0.73 FX) in EvolTech retained earnings. The difference is entirely the <strong>3.8% Net Investment Income Tax</strong> — a US surtax on investment income above $250,000 MAGI for joint filers. Spreading the distribution keeps you under that threshold each year. <strong>Texas residency = $0 state tax.</strong> All scenario tables below are USD-native — toggle the currency switch in the header to view in CAD. Husband W2 of US$148,000 assumed; wife with no income; MFJ filing.
+      </div>
+    </div>
+
+    <div class="compare-grid">
+
+      <!-- Scenario 1: Lump Sum -->
+      <div class="scenario">
+        <div class="scenario-num">SCENARIO 01</div>
+        <h2 class="scenario-title">Lump <em>Sum</em></h2>
+        <div class="scenario-tagline">Distribute entire $205,864 in 2026.</div>
+
+        <div class="card-label" style="margin-top:18px;">Single distribution</div>
+        <div class="year-breakdown">
+          <div class="year-pill">
+            <div class="year-pill-label">2026</div>
+            <div class="year-pill-value">$205,864</div>
+          </div>
+          <div class="year-pill" style="opacity:0.3;">
+            <div class="year-pill-label">2027</div>
+            <div class="year-pill-value">—</div>
+          </div>
+          <div class="year-pill" style="opacity:0.3;">
+            <div class="year-pill-label">2028</div>
+            <div class="year-pill-value">—</div>
+          </div>
+        </div>
+
+        <div class="card-label" style="margin-top:22px;">Tax breakdown</div>
+        <div class="tax-breakdown">
+          <div class="tax-line subtle">
+            <span class="label">Canadian corp tax (already paid)</span>
+            <span class="value">$29,837</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">Canadian withholding @ 15%</span>
+            <span class="value">$30,880</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US fed on W2 ($148K base)</span>
+            <span class="value">$14,867</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US fed on dividends (FTC offset)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US NIIT @ 3.8%</span>
+            <span class="value" style="color:var(--red);">$3,947</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">FICA on W2 (employee portion)</span>
+            <span class="value">$11,322</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">Texas state tax</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line total">
+            <span class="label">Total 2026 tax burden</span>
+            <span class="value">$90,853</span>
+          </div>
+        </div>
+
+        <div class="net-result">
+          <div class="net-result-label">Net to family in 2026 (W2 + dividend)</div>
+          <div class="net-result-value">$292,848</div>
+          <div class="net-result-effective">From $148K W2 + $205,864 div = $353,864 gross</div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px; background:var(--paper); border:1px solid var(--ink); text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">Net cash from $205,864 div alone</div>
+          <div style="font-size:18px; font-weight:600; color:var(--ink); margin-top:2px;">$171,037</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--muted); margin-top:4px;">vs. W2-only baseline of $121,811</div>
+        </div>
+      </div>
+
+      <!-- Scenario 2: 3-Year Spread -->
+      <div class="scenario recommended">
+        <div class="scenario-num">SCENARIO 02</div>
+        <h2 class="scenario-title">Three-Year <em>Spread</em></h2>
+        <div class="scenario-tagline">Distribute $68,621 each year, 2026–2028.</div>
+
+        <div class="card-label" style="margin-top:18px;">Annual distribution</div>
+        <div class="year-breakdown">
+          <div class="year-pill">
+            <div class="year-pill-label">2026</div>
+            <div class="year-pill-value">$68,621</div>
+          </div>
+          <div class="year-pill">
+            <div class="year-pill-label">2027</div>
+            <div class="year-pill-value">$68,621</div>
+          </div>
+          <div class="year-pill">
+            <div class="year-pill-label">2028</div>
+            <div class="year-pill-value">$68,621</div>
+          </div>
+        </div>
+
+        <div class="card-label" style="margin-top:22px;">Tax breakdown (3-year cumulative)</div>
+        <div class="tax-breakdown">
+          <div class="tax-line subtle">
+            <span class="label">Canadian corp tax (already paid)</span>
+            <span class="value">$29,837</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">Canadian withholding @ 15%</span>
+            <span class="value">$30,880</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US fed on W2 ($148K × 3 yrs)</span>
+            <span class="value">$44,601</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US fed on dividends (FTC offset)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US NIIT @ 3.8% (under threshold)</span>
+            <span class="value" style="color:var(--green);">$0</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">FICA on W2 (3 yrs)</span>
+            <span class="value">$33,966</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">Texas state tax</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line total">
+            <span class="label">Total 3-year tax burden</span>
+            <span class="value">$139,284</span>
+          </div>
+        </div>
+
+        <div class="net-result">
+          <div class="net-result-label">Net to family over 3 years (W2 + div)</div>
+          <div class="net-result-value">$540,418</div>
+          <div class="net-result-effective">From $444K W2 + $205,864 div = $649,864 gross</div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px; background:var(--paper); border:1px solid var(--green); text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">Net cash from $205,864 div alone</div>
+          <div style="font-size:18px; font-weight:600; color:var(--green); margin-top:2px;">$174,985</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--green); margin-top:4px;">+$3,947 vs Lump Sum (NIIT savings)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison summary table -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">Side-by-side comparison</div>
+      <table class="statement" style="font-size:14px;">
+        <tr style="border-bottom:1px solid var(--ink);">
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Tax Component</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">Lump Sum</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">3-Year Spread</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">Δ Difference</td>
+        </tr>
+        <tr><td>Canadian corp tax (26%)</td><td>$29,837</td><td>$29,837</td><td style="color:var(--muted);">$0</td></tr>
+        <tr><td>Canadian withholding (15%)</td><td>$30,880</td><td>$30,880</td><td style="color:var(--muted);">$0</td></tr>
+        <tr><td>US fed on W2 ($148K base/yr)</td><td>$14,867</td><td>$44,601 (3 yrs)</td><td style="color:var(--muted);">+$29,734*</td></tr>
+        <tr><td>US fed on dividends (after FTC)</td><td class="positive">$0</td><td class="positive">$0</td><td style="color:var(--muted);">$0</td></tr>
+        <tr><td>US NIIT (3.8%)</td><td class="negative">$3,947</td><td class="positive">$0</td><td style="color:var(--green); font-weight:600;">−$3,947</td></tr>
+        <tr><td>FICA on W2</td><td>$11,322</td><td>$33,966 (3 yrs)</td><td style="color:var(--muted);">+$22,644*</td></tr>
+        <tr><td>Texas state tax</td><td class="positive">$0</td><td class="positive">$0</td><td style="color:var(--muted);">$0</td></tr>
+        <tr class="total">
+          <td>Total tax (all sources)</td>
+          <td>$90,853</td>
+          <td>$139,284</td>
+          <td style="color:var(--muted);">+$48,431*</td>
+        </tr>
+        <tr><td>Family gross (W2 + div)</td><td>$353,864 (1 yr)</td><td>$649,864 (3 yrs)</td><td style="color:var(--muted);">—</td></tr>
+        <tr class="total" style="border-bottom:3px double var(--green);">
+          <td>Net to family (after all tax)</td>
+          <td style="color:var(--green);">$292,848 (1 yr)</td>
+          <td style="color:var(--green);">$540,418 (3 yrs)</td>
+          <td style="color:var(--muted);">—</td>
+        </tr>
+        <tr style="border:none;">
+          <td style="padding-top:8px; color:var(--muted); font-style:italic; font-size:13px;">Net cash from $205,864 div alone</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">$171,037</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">$174,985</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:700;">+$3,947</td>
+        </tr>
+      </table>
+      <div class="no-convert" style="font-size:11px; line-height:1.5; color:var(--muted); margin-top:14px; font-family:'JetBrains Mono',monospace;">
+        *Δ shows additional W2 tax over 3 years vs 1 year (because the spread option captures 3 years of W2). The fair comparison is "net cash from dividend alone" at the bottom — that's the apples-to-apples number. All amounts USD-native. Original CAD figures: CA$282,005 (distributable), CA$40,873 (Cdn corp tax), CA$42,301 (Cdn WHT). Toggle currency button at top to view all in CAD.
+      </div>
+    </div>
+
+    <!-- Optimization options -->
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <div class="card-label">Stacking Optimizations</div>
+        <ul class="notes-list">
+          <li><strong>Max 401(k):</strong> Husband contributes $24,500 (2026 limit) → reduces MAGI, drops NIIT exposure.</li>
+          <li><strong>HSA family contribution:</strong> $8,550 if HDHP-eligible — additional MAGI reduction.</li>
+          <li><strong>Backdoor Roth IRA:</strong> Both spouses, $7,000 each = $14,000.</li>
+          <li><strong>Dec/Jan split timing:</strong> Distribute half in Dec 2026, half in Jan 2027 — splits NIIT calculation across two years.</li>
+          <li><strong>Combined effect:</strong> Reduces NIIT exposure to near-zero on the Lump Sum path.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Structural Changes (Bigger Savings)</div>
+        <ul class="notes-list">
+          <li><strong>Texas residency = $0 state tax</strong> on dividends and W2. Already baked in to these numbers.</li>
+          <li><strong>Wind down EvolTech:</strong> If no Canadian operations exist, eliminates 26% corporate layer on future profits entirely.</li>
+          <li><strong>Restructure to CCPC:</strong> Requires Canadian-resident control. Drops corp rate to ~12% on first $500K — but neither spouse is Canadian-resident.</li>
+          <li><strong>Texas Corp invoice strategy:</strong> See Tab 03 — substantial savings but visa-incompatible without resolution.</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- TAB 3: TEXAS CORP STRATEGY                   -->
+  <!-- ============================================ -->
+  <section class="panel" id="panel-texascorp">
+
+    <div class="verdict">
+      <div class="verdict-label">— THE BOTTOM LINE —</div>
+      <div class="verdict-headline">Kunjara Labs LLC is currently a <em>disregarded entity</em>. On pure tax arithmetic, this is narrowly best &mdash; but it is not the visa-safe operating strategy.</div>
+      <div class="verdict-body">
+        Filed Dec 23, 2025 as a single-member LLC with you as sole managing member. Default federal treatment: <strong>disregarded</strong> &mdash; all income flows to your Schedule C with self-employment tax. Because your main W2 ($148K) already maxes Social Security, the usual S-corp "FICA arbitrage" mostly evaporates &mdash; leaving only ~3.8% Medicare savings, which is eaten by compliance costs. However, Schedule C income from husband-performed services is bad immigration evidence while on TN/H-1B. <strong>Recommendation: freeze Kunjara Labs and skip the 2026 invoice plan.</strong> The strategic path is in <strong>Tab 04: Wealth Plan</strong>.
+      </div>
+    </div>
+
+    <!-- Setup card -->
+    <div class="grid-3">
+
+      <div class="card">
+        <div class="card-label">Kunjara Labs LLC — Setup</div>
+        <table class="statement">
+          <tr><td>Entity</td><td style="font-size:11px;">Single-Member LLC</td></tr>
+          <tr><td>Filed</td><td style="font-size:11px;">Dec 23, 2025</td></tr>
+          <tr><td>Default tax treatment</td><td style="font-size:11px; color:var(--accent);">Disregarded</td></tr>
+          <tr style="border-top:1px solid var(--ink);"><td style="padding-top:9px;">2025 invoice (already booked)</td><td style="padding-top:9px;">$140,000</td></tr>
+          <tr><td>2026 invoice (planned)</td><td>$160,000</td></tr>
+          <tr class="subtotal"><td>Total LLC revenue</td><td>$300,000</td></tr>
+          <tr class="indent"><td>Less: assumed operating expenses</td><td>$0</td></tr>
+          <tr class="total"><td>Net for tax purposes</td><td>$300,000</td></tr>
+        </table>
+        <div class="stat-divider"></div>
+        <div class="card-label" style="color:var(--accent);">⏰ Decision Deadline</div>
+        <div style="font-size:12px; line-height:1.55; color:var(--muted);">Form 2553 (S-corp election) for retroactive 2026 treatment due by ~<strong>March 15, 2026</strong>. Doing nothing keeps default disregarded SMLLC.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">EvolTech 2026 — With LLC</div>
+        <table class="statement">
+          <tr><td>YTD income (Apr 30)</td><td>$97,205</td></tr>
+          <tr><td>Plus: remaining 2026 income</td><td>$60,000</td></tr>
+          <tr class="subtotal"><td>2026 pre-tax (before LLC)</td><td>$157,205</td></tr>
+          <tr class="adjusted"><td>Less: 2026 LLC invoice</td><td>−$160,000</td></tr>
+          <tr class="subtotal"><td>Adjusted pre-tax (loss)</td><td class="negative">−$2,795</td></tr>
+          <tr class="indent"><td>Canadian corp tax @ 26%</td><td class="positive">$0</td></tr>
+          <tr><td>2026 after-tax addition</td><td>$0</td></tr>
+          <tr class="indent"><td>NOL carryforward</td><td>$2,795</td></tr>
+          <tr><td>Plus prior years RE</td><td>$165,673</td></tr>
+          <tr class="total"><td>EvolTech distributable RE</td><td>$165,673</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Canadian Corp Tax Savings</div>
+        <div style="font-size:14px; line-height:1.5; margin-bottom:14px;">The LLC strategy reduces EvolTech's Canadian corporate tax across both years. With a $160K invoice in 2026, EvolTech goes to a small loss — eliminating 2026 corp tax entirely.</div>
+
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dotted rgba(28,25,23,0.2); font-size:13px;">
+          <span>2025 saved (already realized)</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--green);">$36,400</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dotted rgba(28,25,23,0.2); font-size:13px;">
+          <span>2026 saved (full offset)</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--green);">$40,873</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:14px 0; border-top:2px solid var(--ink); border-bottom:3px double var(--ink); margin-top:8px; font-weight:700;">
+          <span>2-year total at corp level</span>
+          <span style="font-family:'JetBrains Mono',monospace; color:var(--green);">$77,273</span>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="card-label" style="margin-bottom:6px;">Effective Cdn rate on $300K</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">0%</div>
+        <div class="stat-sub" style="margin-top:4px;">Income shifted out of Canada<br/>via deductible service invoice.</div>
+      </div>
+    </div>
+
+    <!-- Three scenario comparison -->
+    <div class="compare-grid" style="grid-template-columns: 1fr 1fr 1fr; gap:20px;">
+
+      <!-- SMLLC (current default) -->
+      <div class="scenario tax-only">
+        <div class="scenario-num">SCENARIO 00 · CURRENT TAX DEFAULT</div>
+        <h2 class="scenario-title" style="font-size:22px;"><em>SMLLC</em> Disregarded</h2>
+        <div class="scenario-tagline">Lowest tax-model result, but not the recommended immigration-safe operating path.</div>
+
+        <div class="card-label" style="margin-top:18px;">Cash to family (2 yrs)</div>
+        <table class="statement" style="font-size:13px;">
+          <tr><td>Schedule C net (all to husband)</td><td>$300,000</td></tr>
+          <tr><td>EvolTech dividend (2026)</td><td>$165,673</td></tr>
+          <tr class="subtotal"><td>Total gross</td><td>$465,673</td></tr>
+        </table>
+
+        <div class="card-label" style="margin-top:18px;">Tax breakdown</div>
+        <div class="tax-breakdown">
+          <div class="tax-line subtle">
+            <span class="label">Canadian corp tax (2026)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US fed corp tax</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">SE tax (2 yrs, mostly Medicare)</span>
+            <span class="value">$14,730</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US fed marginal on Sched C (2 yrs)</span>
+            <span class="value">$66,684</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">Canadian WHT @ 15%</span>
+            <span class="value">$24,851</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US fed EvolTech (FTC)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US NIIT (2026)</span>
+            <span class="value">$6,296</span>
+          </div>
+          <div class="tax-line total">
+            <span class="label">Total tax</span>
+            <span class="value">$112,561</span>
+          </div>
+        </div>
+
+        <div class="net-result">
+          <div class="net-result-label">Tax-model net only</div>
+          <div class="net-result-value">$353,112</div>
+          <div class="net-result-effective">24.2% effective · creates Schedule C / self-employment optics</div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px; background:var(--paper); border:1px solid var(--gold); text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">VS NO-LLC BASELINE</div>
+          <div style="font-size:22px; font-weight:600; color:var(--gold); margin-top:2px;">+$120,248</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--red); margin-top:4px;">Not strategic recommendation</div>
+        </div>
+      </div>
+
+      <!-- C-corp -->
+      <div class="scenario">
+        <div class="scenario-num">SCENARIO 01 · REQUIRES FORM 8832</div>
+        <h2 class="scenario-title" style="font-size:22px;"><em>C-corp</em> Election</h2>
+        <div class="scenario-tagline">Entity-level 21% federal tax + qualified dividend on distribution.</div>
+
+        <div class="card-label" style="margin-top:18px;">Distribution sources</div>
+        <table class="statement" style="font-size:13px;">
+          <tr><td>EvolTech dividend</td><td>$165,673</td></tr>
+          <tr><td>LLC qualified dividend</td><td>$237,000</td></tr>
+          <tr class="subtotal"><td>Total gross</td><td>$402,673</td></tr>
+        </table>
+
+        <div class="card-label" style="margin-top:18px;">Tax breakdown</div>
+        <div class="tax-breakdown">
+          <div class="tax-line subtle">
+            <span class="label">Canadian corp tax (2026)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line subtle">
+            <span class="label">US fed corp tax @ 21%</span>
+            <span class="value">$63,000</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">Canadian WHT @ 15%</span>
+            <span class="value">$24,851</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US fed on LLC div @ 15%</span>
+            <span class="value">$35,550</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US fed EvolTech (FTC)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US NIIT</span>
+            <span class="value">$11,426</span>
+          </div>
+          <div class="tax-line total">
+            <span class="label">Total tax (incl. corp)</span>
+            <span class="value">$134,827</span>
+          </div>
+        </div>
+
+        <div class="net-result">
+          <div class="net-result-label">Net to family</div>
+          <div class="net-result-value">$330,846</div>
+          <div class="net-result-effective">29.0% effective · Double taxation drag</div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px; background:var(--paper); border:1px solid var(--muted); text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">VS NO-LLC BASELINE</div>
+          <div style="font-size:22px; font-weight:600; color:var(--muted); margin-top:2px;">+$97,982</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--red); margin-top:4px;">−$22,266 vs SMLLC</div>
+        </div>
+      </div>
+
+      <!-- S-corp -->
+      <div class="scenario">
+        <div class="scenario-num">SCENARIO 02 · REQUIRES FORM 2553</div>
+        <h2 class="scenario-title" style="font-size:22px;"><em>S-corp</em> Election</h2>
+        <div class="scenario-tagline">Pass-through. W2 salary + K-1 split.</div>
+
+        <div class="card-label" style="margin-top:18px;">Cash to family (2 yrs)</div>
+        <table class="statement" style="font-size:13px;">
+          <tr><td>S-corp W2 wages ($70K × 2)</td><td>$140,000</td></tr>
+          <tr><td>K-1 distributions</td><td>$149,290</td></tr>
+          <tr><td>EvolTech dividend (2026)</td><td>$165,673</td></tr>
+          <tr class="subtotal"><td>Total gross</td><td>$454,963</td></tr>
+        </table>
+
+        <div class="card-label" style="margin-top:18px;">Tax breakdown</div>
+        <div class="tax-breakdown">
+          <div class="tax-line subtle">
+            <span class="label">Canadian corp tax (2026)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US fed corp tax</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US fed marginal on LLC (2 yrs)</span>
+            <span class="value">$65,882</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">FICA on S-corp wages (2 yrs)</span>
+            <span class="value">$15,759</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">Canadian WHT @ 15%</span>
+            <span class="value">$24,851</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">US fed EvolTech (FTC)</span>
+            <span class="value">$0</span>
+          </div>
+          <div class="tax-line">
+            <span class="label">US NIIT (2026)</span>
+            <span class="value">$6,296</span>
+          </div>
+          <div class="tax-line total">
+            <span class="label">Total tax</span>
+            <span class="value">$128,547</span>
+          </div>
+        </div>
+
+        <div class="net-result">
+          <div class="net-result-label">Net to family</div>
+          <div class="net-result-value">$352,885</div>
+          <div class="net-result-effective">24.3% effective · ~$3-5K/yr compliance overhead</div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px; background:var(--paper); border:1px solid var(--muted); text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">VS NO-LLC BASELINE</div>
+          <div style="font-size:22px; font-weight:600; color:var(--muted); margin-top:2px;">+$120,021</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--red); margin-top:4px;">−$227 vs SMLLC</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side-by-side comparison table -->
+    <div class="card" style="margin-bottom:32px;" data-ccy="USD">
+      <div class="section-title">Four-way comparison (2026 only — all USD-native math)</div>
+      <table class="statement" style="font-size:13px;">
+        <tr style="border-bottom:1px solid var(--ink);">
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Component</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">No LLC<br/>(reference)</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); text-align:right;">SMLLC<br/>(tax-only)</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">S-corp<br/>(election)</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">C-corp<br/>(election)</td>
+        </tr>
+        <tr style="border-bottom:1px dotted rgba(28,25,23,0.2);"><td colspan="5" style="padding-top:10px; padding-bottom:6px; font-weight:600; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em;">Income (2026)</td></tr>
+        <tr><td>Husband W2</td><td>$148,000</td><td>$148,000</td><td>$148,000</td><td>$148,000</td></tr>
+        <tr><td>LLC ordinary income (Sched C / K-1+W2)</td><td>$0</td><td>$116,800</td><td>$114,333</td><td>$0</td></tr>
+        <tr><td>LLC qualified dividend</td><td>$0</td><td>$0</td><td>$0</td><td>$92,272</td></tr>
+        <tr><td>EvolTech dividend (CAD→USD)</td><td>$205,864</td><td>$120,941</td><td>$120,941</td><td>$120,941</td></tr>
+        <tr style="border-bottom:1px solid var(--ink);"><td><strong>Family gross receives</strong></td><td><strong>$353,864</strong></td><td><strong>$385,741</strong></td><td><strong>$383,274</strong></td><td><strong>$361,213</strong></td></tr>
+
+        <tr style="border-bottom:1px dotted rgba(28,25,23,0.2);"><td colspan="5" style="padding-top:14px; padding-bottom:6px; font-weight:600; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em;">Entity-level taxes (info only — paid before family receipt)</td></tr>
+        <tr><td>Canadian corp tax (CAD→USD)</td><td>$29,837</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
+        <tr><td>US fed corp tax (21%)</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td class="negative">$24,528</td></tr>
+
+        <tr style="border-bottom:1px dotted rgba(28,25,23,0.2);"><td colspan="5" style="padding-top:14px; padding-bottom:6px; font-weight:600; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em;">Personal-level taxes (2026)</td></tr>
+        <tr><td>US fed on W2 ($148K base)</td><td>$14,867</td><td>$14,867</td><td>$14,867</td><td>$14,867</td></tr>
+        <tr><td>US fed incremental on LLC ordinary</td><td class="positive">$0</td><td>$26,153</td><td>$25,561</td><td class="positive">$0</td></tr>
+        <tr><td>US fed on LLC qual div (15%)</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td>$13,841</td></tr>
+        <tr><td>SE / Add'l FICA on LLC</td><td class="positive">$0</td><td>$3,261</td><td>$4,934</td><td class="positive">$0</td></tr>
+        <tr><td>FICA on main W2</td><td>$11,322</td><td>$11,322</td><td>$11,322</td><td>$11,322</td></tr>
+        <tr><td>Canadian WHT 15% (on USD-equiv div)</td><td>$30,880</td><td>$18,141</td><td>$18,141</td><td>$18,141</td></tr>
+        <tr><td>US fed on EvolTech div (FTC offset)</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
+        <tr><td>US NIIT (3.8%)</td><td>$3,947</td><td>$4,596</td><td>$4,596</td><td>$4,226</td></tr>
+        <tr><td>Texas state tax</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
+        <tr class="total">
+          <td>Total personal tax</td>
+          <td>$61,016</td>
+          <td>$78,340</td>
+          <td>$79,421</td>
+          <td>$62,397</td>
+        </tr>
+        <tr class="total" style="border-bottom:3px double var(--green);">
+          <td><strong>Net to family (2026)</strong></td>
+          <td>$292,848</td>
+          <td style="color:var(--gold); font-weight:700;">$307,401</td>
+          <td style="color:var(--green);">$303,853</td>
+          <td style="color:var(--green);">$298,816</td>
+        </tr>
+        <tr class="total" style="border-bottom:3px double var(--accent);">
+          <td>Visa-adjusted feasibility</td>
+          <td style="color:var(--green);">Always available</td>
+          <td style="color:var(--red);">Bad on TN/H-1B</td>
+          <td style="color:var(--red);">Bad on TN/H-1B</td>
+          <td style="color:var(--red);">Bad on TN/H-1B</td>
+        </tr>
+        <tr style="border:none;">
+          <td style="padding-top:8px; color:var(--muted); font-style:italic; font-size:12px;">Benefit vs. no-LLC baseline (2026)</td>
+          <td style="padding-top:8px; color:var(--muted); text-align:right;">—</td>
+          <td style="padding-top:8px; color:var(--gold); text-align:right; font-weight:700;">+$14,553</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">+$11,005</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">+$5,968</td>
+        </tr>
+        <tr style="border:none;">
+          <td style="padding-top:4px; color:var(--muted); font-style:italic; font-size:12px;">2025 $140K invoice savings (already realized)</td>
+          <td style="padding-top:4px; color:var(--muted); text-align:right;">—</td>
+          <td style="padding-top:4px; color:var(--green); text-align:right; font-weight:600;">+$26,572</td>
+          <td style="padding-top:4px; color:var(--green); text-align:right; font-weight:600;">+$26,572</td>
+          <td style="padding-top:4px; color:var(--green); text-align:right; font-weight:600;">+$26,572</td>
+        </tr>
+        <tr style="border:none;">
+          <td style="padding-top:4px; color:var(--muted); font-style:italic; font-size:12px;">Compliance overhead (annual)</td>
+          <td style="padding-top:4px; color:var(--muted); text-align:right;">$0</td>
+          <td style="padding-top:4px; color:var(--green); text-align:right; font-weight:600;">~$0</td>
+          <td style="padding-top:4px; color:var(--red); text-align:right; font-weight:600;">~$3-5K/yr</td>
+          <td style="padding-top:4px; color:var(--red); text-align:right; font-weight:600;">~$3-5K/yr</td>
+        </tr>
+      </table>
+      <div class="no-convert" style="font-size:11px; line-height:1.5; color:var(--muted); margin-top:14px; font-family:'JetBrains Mono',monospace;">
+        2026-only view, all amounts USD-native (toggle to view in CAD). EvolTech amounts converted from CAD at 0.73. Original CAD figures: CA$282,005 (No LLC dist), CA$165,673 (LLC scenarios dist), CA$40,873 (Cdn corp tax), CA$42,301 (full Cdn WHT), CA$24,851 (Cdn WHT on $165K div), CA$160,000 (LLC invoice). 2025 already-realized savings of CA$36,400 = US$26,572. <strong>Despite SMLLC having the lowest tax bill, all three LLC paths fail the visa test.</strong>
+      </div>
+    </div>
+
+    <!-- Risk callout -->
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+      <div class="card" style="border-color:var(--red); border-width:2px;">
+        <div class="card-label" style="color:var(--red);">⚠ Critical Preconditions</div>
+        <ul class="notes-list">
+          <li><strong>TN visa restriction:</strong> TN status authorizes work for one specific US employer only. Performing services for your own LLC may violate status. <strong>Resolve before implementing.</strong></li>
+          <li><strong>TD visa (wife):</strong> No work authorization. Cannot be on S-corp payroll or perform services for the LLC.</li>
+          <li><strong>Transfer pricing documentation:</strong> Intercompany services agreement, time logs, deliverables, arm's-length rate analysis. Required under Canada §247 and IRS §482.</li>
+          <li><strong>Permanent Establishment:</strong> Services-based PE under treaty kicks in at 183+ days. Document where work was actually performed.</li>
+          <li><strong>2025 invoice paperwork:</strong> Confirm $140K invoice is properly documented and reflects services actually rendered. Without it, CRA can disallow on audit.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Decision Workflow</div>
+        <ul class="notes-list">
+          <li><strong>Current state:</strong> Kunjara Labs LLC = SMLLC disregarded entity. No federal tax filing required at LLC level — all income on your Schedule C.</li>
+          <li><strong>Reality check on FICA arbitrage:</strong> Your $148K main W2 already maxes Social Security. S-corp typically saves 15.3% SE tax — for you it's only ~3.8% (Medicare + add'l Medicare).</li>
+          <li><strong>Compliance trade-off:</strong> S-corp adds Form 1120-S, payroll setup, separate bookkeeping (~$3-5K/yr). Wipes out the small Medicare savings.</li>
+          <li><strong>Recommendation:</strong> Do not use the current husband-owned SMLLC for active husband-performed work. Skip S-corp unless counsel separately approves a work-authorized operating role.</li>
+          <li><strong>Strategic replacement:</strong> See <strong>Tab 04: Wealth Plan</strong> for the recommended distribute-and-invest-personally approach.</li>
+          <li><strong>Quarterly estimated taxes:</strong> For any income already recognized, coordinate Q1 2026 estimated tax payments with the CPA so tax compliance does not create avoidable penalties.</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- TAB 4: WEALTH PLAN                           -->
+  <!-- ============================================ -->
+  <section class="panel" id="panel-wealth">
+
+    <div class="verdict">
+      <div class="verdict-label">— STRATEGIC RECOMMENDATION —</div>
+      <div class="verdict-headline">Distribute everything. Invest <em>personally</em>. Freeze Kunjara Labs. Wind down EvolTech when ready.</div>
+      <div class="verdict-body">
+        Public market investing is the goal, not real estate. The proposed "C-corp + retain + invest passively" structure looks attractive on the surface but triggers <strong>Personal Holding Company (PHC) tax</strong> — a 20% surcharge on top of 21% federal corp tax = <strong>~41% effective rate</strong> on investment returns, every year. C-corps also lose long-term capital gains preference. The right answer is the boring one: distribute EvolTech's retained earnings into your personal hands at 15% qualified dividend rates (lump sum nets <strong>~$402K</strong> in 2026), then deploy whatever you don't spend into tax-advantaged retirement accounts and a personal taxable brokerage. <strong>Long-term: this beats the C-corp wrapper by 6-figures over 10 years.</strong>
+      </div>
+    </div>
+
+    <!-- Actual cash available for personal investing -->
+    <div class="card" style="border-color:var(--green); border-width:2px; margin-bottom:32px;">
+      <div class="section-title">2026 Actual Cash Flow to Personal Hands</div>
+      <div style="font-size:14px; line-height:1.65; color:var(--muted); margin-bottom:18px;">
+        After Canadian corporate tax + Canadian withholding + US federal income tax + NIIT + FICA, here is the actual net cash that lands in your personal accounts in 2026 — usable for tax-advantaged accounts and brokerage investing.
+      </div>
+
+      <div class="compare-grid" style="grid-template-columns: 1fr 1fr; gap:20px;">
+        <div>
+          <div class="card-label">Lump Sum Distribution Path</div>
+          <table class="statement" style="font-size:13px;">
+            <tr><td>Husband W2 gross</td><td>$148,000</td></tr>
+            <tr><td>EvolTech distribution (full)</td><td>$205,864</td></tr>
+            <tr class="subtotal"><td>Total 2026 gross</td><td>$353,864</td></tr>
+            <tr class="indent"><td>Less: Canadian WHT 15%</td><td class="negative">−$30,880</td></tr>
+            <tr class="indent"><td>Less: US fed on W2</td><td class="negative">−$14,867</td></tr>
+            <tr class="indent"><td>Less: NIIT 3.8%</td><td class="negative">−$3,947</td></tr>
+            <tr class="indent"><td>Less: FICA on W2</td><td class="negative">−$11,322</td></tr>
+            <tr class="total"><td>Net cash to personal accounts</td><td style="color:var(--green); font-weight:700;">$292,848</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="card-label">3-Year Spread Path (per year)</div>
+          <table class="statement" style="font-size:13px;">
+            <tr><td>Husband W2 gross</td><td>$148,000</td></tr>
+            <tr><td>EvolTech distribution (1/3)</td><td>$68,621</td></tr>
+            <tr class="subtotal"><td>Annual gross</td><td>$216,621</td></tr>
+            <tr class="indent"><td>Less: Canadian WHT 15%</td><td class="negative">−$10,293</td></tr>
+            <tr class="indent"><td>Less: US fed on W2</td><td class="negative">−$14,867</td></tr>
+            <tr class="indent zero"><td>Less: NIIT (under threshold)</td><td>$0</td></tr>
+            <tr class="indent"><td>Less: FICA on W2</td><td class="negative">−$11,322</td></tr>
+            <tr class="total"><td>Annual net cash</td><td style="color:var(--green); font-weight:700;">$180,139</td></tr>
+            <tr><td colspan="2" style="padding-top:8px; font-size:12px; color:var(--muted); font-style:italic;">3-year cumulative: $540,418</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-top:18px; padding:14px; background:var(--paper); border:1px solid var(--ink);">
+        <div style="font-size:13px; line-height:1.5;">
+          <strong>This is the actual after-tax cash that lands in personal accounts.</strong> Whatever portion you don't spend on living expenses is available for tax-advantaged retirement accounts and taxable brokerage investing. The 3-year spread saves $3,947 in NIIT vs. lump sum — both paths produce essentially the same wealth-building capacity.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:var(--red); border-width:2px; margin-bottom:32px;">
+      <div class="section-title">⚠ Why "Convert Kunjara Labs to C-corp + Invest" Doesn't Work</div>
+      <div style="font-size:14px; line-height:1.65; color:var(--muted); margin-bottom:18px;">
+        The IRS specifically designed <strong>two penalty taxes</strong> to prevent exactly this strategy. They were enacted to stop closely-held C-corps from being used as personal investment shelters.
+      </div>
+
+      <div class="compare-grid" style="gap:20px; margin-bottom:0;">
+        <div>
+          <div class="card-label" style="color:var(--red);">Trap 1: Personal Holding Company Tax (PHC)</div>
+          <table class="statement" style="font-size:13px;">
+            <tr><td>Stock ownership test</td><td>≤5 indiv. own >50%</td></tr>
+            <tr class="indent"><td>You (100%)</td><td class="negative">✓ TRIGGERED</td></tr>
+            <tr><td>Income test</td><td>≥60% passive</td></tr>
+            <tr class="indent"><td>Index fund only = 100%</td><td class="negative">✓ TRIGGERED</td></tr>
+            <tr class="total" style="color:var(--red);"><td>PHC tax</td><td>+20% on undistributed</td></tr>
+            <tr><td>+ Federal corp tax</td><td>21%</td></tr>
+            <tr class="total" style="color:var(--red);"><td>Combined effective</td><td>~41%</td></tr>
+          </table>
+          <div style="font-size:12px; line-height:1.55; color:var(--muted); margin-top:12px;">
+            Self-assessed on Schedule PH. Penalties for non-disclosure include accuracy-related fines + extended 6-year statute of limitations.
+          </div>
+        </div>
+
+        <div>
+          <div class="card-label" style="color:var(--red);">Trap 2: Accumulated Earnings Tax (AET)</div>
+          <table class="statement" style="font-size:13px;">
+            <tr><td>Safe harbor</td><td>$250K retained max</td></tr>
+            <tr class="indent"><td>Your projected balance</td><td class="negative">~$300K+</td></tr>
+            <tr><td>Triggered when</td><td>Accumulation &gt; business need</td></tr>
+            <tr><td>AET rate</td><td>20%</td></tr>
+            <tr class="total" style="color:var(--red);"><td>Risk profile</td><td>IRS-assessed on audit</td></tr>
+          </table>
+          <div style="font-size:12px; line-height:1.55; color:var(--muted); margin-top:12px;">
+            Note: PHC and AET cannot apply simultaneously — but you are exposed to one or the other once you cross thresholds.
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; padding:16px; background:var(--paper); border:1px solid var(--ink);">
+        <div class="card-label" style="margin-bottom:8px;">Plus three more reasons C-corp investing fails</div>
+        <ul class="notes-list">
+          <li><strong>Lost capital gains preference:</strong> Personal accounts pay 15-20% on long-term gains. C-corps pay 21% on ALL gains regardless of holding period. You permanently surrender the most valuable feature of long-term investing.</li>
+          <li><strong>Double taxation on exit:</strong> When you eventually withdraw, you pay 21% corp tax + 15-20% qualified dividend tax = ~37-40% combined.</li>
+          <li><strong>Lost step-up in basis at death:</strong> Personal-account assets get a basis step-up. C-corp assets don't.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- The right path -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">The Right Path: Distribute → Tax-Advantaged Accounts → Brokerage</div>
+      <div style="font-size:14px; line-height:1.65; color:var(--muted); margin-bottom:18px;">
+        Take EvolTech dividends at 15% qualified rate. Max every available US tax-advantaged account first. Deploy the remainder into a personal taxable brokerage with index funds. This is the boring, durable, tax-efficient answer.
+      </div>
+
+      <table class="statement" style="font-size:13px;">
+        <tr style="border-bottom:1px solid var(--ink);">
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Priority</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Account</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">2026 Limit</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">Tax Treatment</td>
+        </tr>
+        <tr><td>1</td><td><strong>401(k) — Employee deferral</strong></td><td>$24,500</td><td>Pre-tax / Roth</td></tr>
+        <tr><td>2</td><td><strong>HSA</strong> (if HDHP eligible)</td><td>$8,550 family</td><td>Triple tax-free</td></tr>
+        <tr><td>3</td><td><strong>Backdoor Roth IRA</strong> (each)</td><td>$7,500 × 2 = $15,000</td><td>Tax-free growth</td></tr>
+        <tr><td>4</td><td><strong>Mega Backdoor Roth</strong> (if 401(k) plan supports)</td><td>up to ~$45,500 add'l</td><td>Tax-free growth</td></tr>
+        <tr class="subtotal"><td colspan="2">Total tax-advantaged shelter (max case)</td><td>~$93,550</td><td></td></tr>
+        <tr><td>5</td><td><strong>Personal taxable brokerage</strong></td><td>Unlimited</td><td>15-20% LTCG</td></tr>
+        <tr><td>6</td><td><strong>529 plans</strong> (if children)</td><td>$19K/donor/recipient</td><td>Tax-free for education</td></tr>
+        <tr><td>7</td><td><strong>I-Bonds / Treasury direct</strong></td><td>$10K/yr</td><td>Federal-only tax</td></tr>
+      </table>
+      <div style="font-size:12px; line-height:1.55; color:var(--muted); margin-top:12px;">
+        Wife on TD has no work authorization, so she has no W2 = no 401(k). Backdoor Roth still works if she has earned income from prior years or if you file MFJ (spousal IRA). Confirm with CPA. Once H-1B starts October 2026, husband 401(k) options may change with new employer.
+      </div>
+    </div>
+
+    <!-- Long-term comparison -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">10-Year Wealth Comparison: Personal Brokerage vs C-Corp Wrapper</div>
+      <div style="font-size:14px; line-height:1.6; color:var(--muted); margin-bottom:16px;">
+        Starting capital: <strong>$200K</strong> after distributions. 7% annual return. 10-year horizon. Federal only (TX = 0% state).
+      </div>
+
+      <div class="compare-grid" style="grid-template-columns: 1fr 1fr; gap:20px;">
+        <div class="scenario recommended">
+          <div class="scenario-num">PATH A · RECOMMENDED</div>
+          <h2 class="scenario-title" style="font-size:22px;">Personal <em>Brokerage</em></h2>
+          <div class="scenario-tagline">Buy index funds in taxable account. Hold long-term.</div>
+
+          <table class="statement" style="font-size:13px;">
+            <tr><td>Starting capital</td><td>$200,000</td></tr>
+            <tr><td>10 yrs @ 7% (tax-deferred growth)</td><td>$393,430</td></tr>
+            <tr><td>Annual dividend drag (~2% × 15%)</td><td>~−$5,800 cumulative</td></tr>
+            <tr class="subtotal"><td>End balance (pre-sale)</td><td>~$387,630</td></tr>
+            <tr><td>If sold: LTCG @ 15% on $187K gain</td><td>−$28,050</td></tr>
+            <tr class="total"><td>After-tax wealth at year 10</td><td style="color:var(--green);">$359,580</td></tr>
+            <tr><td>Or: hold + step-up at death</td><td style="color:var(--green);">$387,630 (no tax)</td></tr>
+          </table>
+
+          <div class="net-result">
+            <div class="net-result-label">10-year net wealth</div>
+            <div class="net-result-value" style="font-size:30px;">$360K - $388K</div>
+            <div class="net-result-effective">Effective drag: ~6-12% over 10 yrs</div>
+          </div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-num">PATH B · DON'T DO THIS</div>
+          <h2 class="scenario-title" style="font-size:22px;">C-corp <em>Wrapper</em></h2>
+          <div class="scenario-tagline">Convert Kunjara Labs to C-corp, hold investments.</div>
+
+          <table class="statement" style="font-size:13px;">
+            <tr><td>Starting capital</td><td>$200,000</td></tr>
+            <tr><td>Annual return @ 7%</td><td>$14,000/yr</td></tr>
+            <tr><td>Federal corp tax 21%</td><td>−$2,940/yr</td></tr>
+            <tr><td>PHC tax 20% (undistributed)</td><td>−$2,212/yr</td></tr>
+            <tr><td>Effective net return rate</td><td>~4.4%</td></tr>
+            <tr class="subtotal"><td>10 yrs @ 4.4% net</td><td>~$307,820</td></tr>
+            <tr><td>Eventual withdrawal: 15% qual div</td><td>−$16,170 (on $107.8K div)</td></tr>
+            <tr class="total"><td>After-tax wealth at year 10</td><td style="color:var(--red);">~$291,650</td></tr>
+          </table>
+
+          <div class="net-result" style="background:var(--red);">
+            <div class="net-result-label" style="color:var(--paper);">10-year net wealth</div>
+            <div class="net-result-value" style="font-size:30px; color:var(--paper);">$291,650</div>
+            <div class="net-result-effective" style="color:var(--paper);">Lost vs Path A: ~$68K - $96K</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; padding:16px; background:var(--paper-2); border:1px solid var(--ink);">
+        <div class="card-label" style="margin-bottom:8px;">The cost of being wrong</div>
+        <div style="font-size:14px; line-height:1.6;">
+          Over 10 years, putting $200K through the C-corp wrapper costs you roughly <strong>$68,000-$96,000</strong> compared to investing personally. Over 20 years, the gap roughly doubles. The "C-corp + retain" plan is one of the most expensive mistakes in personal-finance tax planning — it's the textbook example PHC and AET were written to discourage.
+        </div>
+      </div>
+    </div>
+
+    <!-- Action plan timeline -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="section-title">Updated Action Plan</div>
+      <table class="statement" style="font-size:13px;">
+        <tr style="border-bottom:1px solid var(--ink);">
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">When</td>
+          <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Action</td>
+        </tr>
+        <tr><td><strong>May 2026</strong></td><td>Engage cross-border CPA. File W-8BEN with EvolTech for 15% treaty WHT rate. File Form 5471 for 2025 (and prior years if missed).</td></tr>
+        <tr><td><strong>May 2026</strong></td><td>Cancel the planned 2026 $160K Kunjara Labs invoice. Stop all related-party invoicing between EvolTech and Kunjara.</td></tr>
+        <tr><td><strong>June 2026</strong></td><td>EvolTech distributes 2026 dividends — Husband 51% / Wife 49%. Apply 15% Canadian WHT.</td></tr>
+        <tr><td><strong>Q3 2026</strong></td><td>Q1 2026 estimated tax payment for the 2025 $140K Kunjara Schedule C income (already missed Apr 15 — penalties accruing).</td></tr>
+        <tr><td><strong>Q4 2026</strong></td><td>Max 2026 401(k) before year-end. Contribute Backdoor Roth for both spouses.</td></tr>
+        <tr><td><strong>Oct 2026</strong></td><td>H-1B start. Confirm new employer 401(k) plan supports mega-backdoor Roth. If yes, plan 2027 contributions accordingly.</td></tr>
+        <tr><td><strong>Q4 2026</strong></td><td>Decide on Kunjara Labs disposition: dissolve in 2026 (clean) or maintain dormant. Dissolution requires final Schedule C, formal Texas filing, and bank account closure.</td></tr>
+        <tr><td><strong>2027 Tax Return</strong></td><td>File Form 5471 for 2026 EvolTech ownership. Make GILTI high-tax exception election. Claim Foreign Tax Credit for Canadian WHT.</td></tr>
+        <tr><td><strong>2027-2028</strong></td><td>Review EvolTech wind-down plan. If no Canadian operations remain, dissolve EvolTech and distribute final RE as liquidating dividend (may receive partial capital gains treatment).</td></tr>
+        <tr class="total"><td><strong>Ongoing</strong></td><td>Deploy all surplus into personal taxable brokerage — broad-market index funds, hold for long-term capital gains.</td></tr>
+      </table>
+    </div>
+
+    <!-- Final summary -->
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <div class="card-label" style="color:var(--green);">✓ Do</div>
+        <ul class="notes-list">
+          <li><strong>Distribute EvolTech retained earnings as dividends</strong> at 15% Canadian WHT + qualified dividend treatment in US.</li>
+          <li><strong>Max all tax-advantaged personal accounts</strong> first: 401(k), Backdoor Roth, HSA, Mega Backdoor Roth if available.</li>
+          <li><strong>Deploy surplus into personal taxable brokerage</strong> with index funds. Long-term cap gains 15-20%.</li>
+          <li><strong>Freeze Kunjara Labs LLC</strong> — no 2026 invoice. Plan dissolution in 2026 or 2027.</li>
+          <li><strong>File Form 5471 + GILTI HTE election</strong> annually for EvolTech ownership.</li>
+          <li><strong>Keep clean books</strong> separately for EvolTech, Kunjara Labs (until closed), and personal accounts.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color:var(--red); border-width:2px;">
+        <div class="card-label" style="color:var(--red);">✗ Don't</div>
+        <ul class="notes-list">
+          <li><strong>Convert Kunjara Labs to C-corp for passive investing.</strong> PHC tax (20%) + corp tax (21%) = ~41% on investment returns.</li>
+          <li><strong>Issue the 2026 $160K invoice from Kunjara to EvolTech.</strong> Worsens TN/H-1B Schedule C exposure.</li>
+          <li><strong>Hold long-term investments inside any C-corp.</strong> Lose capital gains preference forever.</li>
+          <li><strong>Let EvolTech invest cash in markets.</strong> Subpart F passive income inclusions hit your US return annually at ordinary rates.</li>
+          <li><strong>Skip Form 5471.</strong> $10,000+ penalty per missed year, per shareholder.</li>
+          <li><strong>Use Kunjara Labs for any new 2026 work.</strong> Schedule C self-employment is bad evidence for TN/H-1B compliance.</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="disclaimer">
+    Prepared for planning purposes only. Numbers are estimates based on stated assumptions: 26% Canadian corp tax, 15% treaty withholding, MFJ filing, 2026 federal brackets, Texas residency (no state income tax). Cross-border tax law involves CFC rules, GILTI, Subpart F, FTC limitations, NIIT, treaty interpretation, TN/H-1B work authorization, transfer pricing, PHC tax, and AET — engage a cross-border CPA before acting. This is not tax, legal, immigration, or investment advice.
+  </div>
+
+</div>
+
+<script>
+  // ===================================
+  // TAB SWITCHING
+  // ===================================
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.panel;
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + target).classList.add('active');
+    });
+  });
+
+  // ===================================
+  // CURRENCY CONVERSION
+  // ===================================
+  // FX rate: 1 CAD = 0.73 USD; 1 USD = 1.37 CAD
+  const CAD_TO_USD = 0.73;
+  const USD_TO_CAD = 1 / CAD_TO_USD;
+
+  // Native-currency declaration:
+  //   Elements/tables with data-ccy="USD" are natively USD (W2, US taxes, FICA, NIIT, US corp tax, Kunjara).
+  //   Everything else defaults to CAD (EvolTech-related).
+  //
+  // On toggle, every $amount inside a data-orig-text element is parsed,
+  // and converted from its native currency to the displayed currency.
+
+  function formatAmount(num) {
+    const sign = num < 0 ? '-' : '';
+    const abs = Math.abs(num);
+    if (abs < 1) return sign + '$0';
+    return sign + '$' + Math.round(abs).toLocaleString('en-US');
+  }
+
+  function getNativeCcy(el) {
+    let cur = el;
+    while (cur && cur !== document.body) {
+      if (cur.dataset && cur.dataset.ccy) return cur.dataset.ccy;
+      cur = cur.parentElement;
+    }
+    return 'CAD'; // default
+  }
+
+  function stampOriginalValues() {
+    // Walk all leaf-level text nodes to find $ amounts
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node) {
+        if (/\$[\d,]+/.test(node.textContent)) {
+          // Skip if inside script/style or the currency note strip
+          let parent = node.parentElement;
+          while (parent) {
+            if (['SCRIPT', 'STYLE'].includes(parent.tagName)) return NodeFilter.FILTER_REJECT;
+            if (parent.classList && parent.classList.contains('no-convert')) return NodeFilter.FILTER_REJECT;
+            parent = parent.parentElement;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+        return NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    const nodes = [];
+    let node;
+    while (node = walker.nextNode()) {
+      nodes.push(node);
+    }
+
+    nodes.forEach(textNode => {
+      const parent = textNode.parentElement;
+      if (!parent.dataset.origText) {
+        // Only stamp on parent if this is the only relevant text node child
+        parent.dataset.origText = parent.textContent;
+        parent.dataset.nativeCcy = getNativeCcy(parent);
+      }
+    });
+  }
+
+  function convertText(text, fromCcy, toCcy) {
+    if (fromCcy === toCcy) return text;
+    const factor = (fromCcy === 'CAD' && toCcy === 'USD') ? CAD_TO_USD : USD_TO_CAD;
+    return text.replace(/(-|−)?\$([\d,]+(?:\.\d+)?)/g, (match, sign, numStr) => {
+      const num = parseFloat(numStr.replace(/,/g, '')) * (sign ? -1 : 1);
+      const converted = num * factor;
+      return formatAmount(converted);
+    });
+  }
+
+  function setCurrency(ccy) {
+    document.querySelectorAll('.ccy-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.ccy === ccy);
+    });
+
+    document.querySelectorAll('[data-orig-text]').forEach(el => {
+      const native = el.dataset.nativeCcy || 'CAD';
+      const orig = el.dataset.origText;
+      el.textContent = convertText(orig, native, ccy);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    stampOriginalValues();
+    document.querySelectorAll('.ccy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setCurrency(btn.dataset.ccy);
+      });
+    });
+    // Apply the initially-active currency on load
+    const initial = document.querySelector('.ccy-btn.active');
+    if (initial) setCurrency(initial.dataset.ccy);
+  });
+</script>
+</body>
+</html>
