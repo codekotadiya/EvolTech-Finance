@@ -706,7 +706,7 @@
         <tr>
           <td><strong>EvolTech</strong><br/><span style="font-size:11px; color:var(--muted);">Evolution Tech Solutions Inc.<br/>Canadian corp</span></td>
           <td>
-            Active Canadian corp providing tech consulting services. Husband 51% / Wife 49%. Currently <strong>non-CCPC</strong> (US-resident-controlled) → 26% Cdn fed corp tax, no small business deduction. <strong>CFC under US rules</strong> → Form 5471 required annually. Distributable retained earnings: <strong>CA$282,005</strong>. <strong>Plan: distribute, then wind down by 2027-2028 if no Canadian operations remain.</strong>
+            Active Canadian corp providing tech consulting services. Husband 51% / Wife 49%. Currently <strong>non-CCPC</strong> (US-resident-controlled) → 26% Cdn fed corp tax, no small business deduction. <strong>CFC under US rules</strong> → Form 5471 required annually. Total equity available to shareholders: <strong>CA$341,178</strong> (US$249,060), entirely as taxable dividend — no tax-free capital return, since the previously assumed $139,999 paid-in capital was actually 2026 revenue. <strong>Plan: distribute, then wind down by 2027-2028 if no Canadian operations remain.</strong>
           </td>
         </tr>
         <tr>
@@ -859,7 +859,7 @@
         <tr>
           <td><strong style="color:var(--accent);">3</strong></td>
           <td><strong>Repatriate EvolTech retained earnings efficiently</strong></td>
-          <td>Move CA$282,005 to personal accounts at minimum tax friction. Use 15% Cdn treaty WHT + FTC to avoid double tax. Spread across years if NIIT exposure significant.</td>
+          <td>Move CA$341,178 (US$249,060) to personal accounts at minimum tax friction. Entire amount flows as taxable dividend — 15% Cdn treaty WHT + FTC. (No tax-free capital return component, since the previously assumed $139,999 paid-in capital was actually 2026 revenue.) Spread across years if NIIT exposure significant.</td>
         </tr>
         <tr>
           <td><strong style="color:var(--accent);">4</strong></td>
@@ -926,70 +926,76 @@
 
         <table class="statement">
           <tr><td colspan="2" style="font-weight:600; padding-top:4px; padding-bottom:8px; font-size:15px;">Assets</td></tr>
-          <tr class="indent"><td>Checking (3241)</td><td>$244,311</td></tr>
-          <tr class="indent adjusted"><td>Cash held at IBKR — uninvested</td><td>$99,000</td></tr>
+          <tr class="indent adjusted"><td>Checking (actual bank balance)</td><td>$343,285</td></tr>
           <tr class="indent"><td>Accounts Receivable</td><td>$71,597</td></tr>
-          <tr class="subtotal"><td>Total Current Assets</td><td>$414,908</td></tr>
+          <tr class="subtotal"><td>Total Current Assets</td><td>$414,882</td></tr>
           <tr class="indent"><td>Property, plant & equipment (net)</td><td>$5,242</td></tr>
           <tr class="subtotal"><td>Total Non-Current Assets</td><td>$5,242</td></tr>
-          <tr class="total"><td>Total Assets</td><td>$420,150</td></tr>
+          <tr class="total"><td>Total Assets</td><td>$420,124</td></tr>
 
           <tr><td colspan="2" style="font-weight:600; padding-top:18px; padding-bottom:8px; font-size:15px;">Liabilities</td></tr>
-          <tr class="indent adjusted"><td>Accounts Payable — reclassified to revenue</td><td>$0</td></tr>
           <tr class="indent"><td>Credit Card</td><td>$192</td></tr>
           <tr class="indent"><td>Accrued Liabilities</td><td>$1,100</td></tr>
           <tr class="indent"><td>Due to Shareholder</td><td>$25</td></tr>
           <tr class="indent"><td>GST/HST Payable</td><td>$15,956</td></tr>
-          <tr class="indent adjusted"><td>Provision for 2026 corp tax (recalc)</td><td>$61,673</td></tr>
+          <tr class="indent adjusted"><td>Provision for 2026 corp tax (incl. $140K reclass)</td><td>$61,673</td></tr>
           <tr class="total"><td>Total Liabilities</td><td>$78,946</td></tr>
 
           <tr><td colspan="2" style="font-weight:600; padding-top:18px; padding-bottom:8px; font-size:15px;">Equity</td></tr>
           <tr class="indent"><td>Retained Earnings (prior years)</td><td>$165,673</td></tr>
-          <tr class="indent adjusted"><td>Net Income 2026 — adjusted, post-tax</td><td>$175,532</td></tr>
-          <tr class="total"><td>Total Equity (Distributable RE)</td><td>$341,205</td></tr>
+          <tr class="indent adjusted"><td>2026 net income (post-tax, incl. $140K reclass)</td><td>$175,532</td></tr>
+          <tr class="indent adjusted"><td>Bank reconciliation adjustment (TBD)</td><td>-$27</td></tr>
+          <tr class="total"><td>Total Equity</td><td>$341,178</td></tr>
 
-          <tr class="total" style="border-top:3px double var(--ink); border-bottom:3px double var(--ink);"><td>Total Liabilities + Equity</td><td>$420,150</td></tr>
+          <tr class="total" style="border-top:3px double var(--ink); border-bottom:3px double var(--ink);"><td>Total Liabilities + Equity</td><td>$420,124</td></tr>
         </table>
       </div>
 
       <!-- Distributable cash -->
       <div class="card">
-        <div class="card-label">Distributable</div>
-        <div style="font-size:14px; line-height:1.5; margin-bottom:16px;">After all corporate taxes, the equity available to flow to shareholders.</div>
-        <div class="stat-big accent">$341,205</div>
-        <div class="stat-sub">Total Retained Earnings<br/>available for dividend</div>
+        <div class="card-label">Distributable to Shareholders</div>
+        <div style="font-size:14px; line-height:1.5; margin-bottom:16px;">Total equity available for distribution. With $140K reclassified as 2026 revenue (not paid-in capital), <strong>all equity is now retained earnings</strong> — no tax-free capital return component.</div>
+        <div class="stat-big accent">$341,178</div>
+        <div class="stat-sub">Total Equity<br/>available to shareholders</div>
 
         <div class="stat-divider"></div>
 
         <div class="card-label" style="margin-bottom:10px;">Composition</div>
         <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px dotted rgba(28,25,23,0.2);">
-          <span>Prior years RE</span>
+          <span>Prior years RE (taxable div)</span>
           <span style="font-family:'JetBrains Mono',monospace; font-weight:500;">$165,673</span>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0;">
-          <span>2026 net (post-corp-tax)</span>
+        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px dotted rgba(28,25,23,0.2);">
+          <span>2026 net income post-tax (taxable div)</span>
           <span style="font-family:'JetBrains Mono',monospace; font-weight:500;">$175,532</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0;">
+          <span>Bank rec adjustment (TBD)</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:500; color:var(--red);">-$27</span>
+        </div>
+        <div style="margin-top:14px; padding:10px; background:var(--paper); border:1px solid var(--red); font-size:11px; line-height:1.5;">
+          <strong>Tax treatment changed:</strong> Entire $341,178 flows as <strong>taxable dividend</strong> (15% Cdn WHT = ~$51,177). The previously assumed $139,999 paid-in capital / tax-free return of capital is gone — that money was 2026 revenue, not a shareholder contribution. Downstream distribution scenarios below need to be re-run.
         </div>
       </div>
 
       <!-- 2026 Income recalc -->
       <div class="card">
-        <div class="card-label">2026 Income — Recalculated</div>
-        <div style="font-size:14px; line-height:1.5; margin-bottom:16px;">Pre-tax income now includes the $140K reclassified from Accounts Payable.</div>
+        <div class="card-label">2026 Income — Updated</div>
+        <div style="font-size:14px; line-height:1.5; margin-bottom:16px;">YTD revenue (incl. $71,597 AR billed) plus $140K reclassified from phantom AP into 2026 revenue.</div>
 
         <table class="statement" style="font-size:13px;">
-          <tr><td>Net income (recorded)</td><td>$97,205</td></tr>
-          <tr class="adjusted"><td>+ A/P → Revenue reclass</td><td>$140,000</td></tr>
-          <tr class="subtotal"><td>Adjusted pre-tax</td><td>$237,205</td></tr>
+          <tr><td>YTD revenue (incl. AR billed)</td><td>$97,205</td></tr>
+          <tr class="indent adjusted"><td>+ $140K AP reclassified to revenue</td><td>$140,000</td></tr>
+          <tr class="subtotal"><td>2026 pre-tax income</td><td>$237,205</td></tr>
           <tr class="indent"><td>Canadian corp tax @ 26%</td><td class="negative">-$61,673</td></tr>
-          <tr class="total"><td>2026 after-tax income</td><td>$175,532</td></tr>
+          <tr class="total"><td>2026 after-tax net income</td><td>$175,532</td></tr>
         </table>
 
         <div class="stat-divider"></div>
 
-        <div class="card-label" style="margin-bottom:8px;">Effective corporate rate</div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">26.00%</div>
-        <div class="stat-sub" style="margin-top:4px;">Non-CCPC general rate.<br/>Small business deduction unavailable.</div>
+        <div class="card-label" style="margin-bottom:8px;">2026 corp tax liability</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">$61,673</div>
+        <div class="stat-sub" style="margin-top:4px;">26% × $237,205 pre-tax income.<br/>Non-CCPC general rate; SBD unavailable.</div>
       </div>
     </div>
 
@@ -998,19 +1004,30 @@
       <div class="card">
         <div class="card-label">Adjustments Applied</div>
         <ul class="notes-list">
-          <li><strong>$140,000 A/P → Revenue.</strong> Reclassified from Accounts Payable to 2026 revenue. Triggers $36,400 additional Canadian corp tax (already booked above).</li>
-          <li><strong>$99,000 IBKR cash.</strong> Confirmed sitting uninvested in IBKR brokerage cash. Treated as cash equivalent — no Subpart F passive income exposure.</li>
-          <li><strong>Provision for income tax.</strong> Re-stated from $(1) to $61,673 to reflect adjusted 2026 corp tax liability.</li>
+          <li><strong>$140K AP reclassified as 2026 revenue.</strong> Per owner's confirmation, the $140K previously sitting in Accounts Payable is not a real payable — it will flip to $140K of additional 2026 revenue. Liabilities reduced by $140K; 2026 pre-tax income increased to $237,205.</li>
+          <li><strong>Cash uses actual bank balance $343,285.</strong> Replaces book sum of Chequing ($244,311) + IBKR cash ($99,000) = $343,311. The IBKR account holds uninvested cash (no Subpart F passive income exposure) and is now consolidated into Checking.</li>
+          <li><strong>$26 reconciliation gap flagged.</strong> Book sum exceeds actual bank balance by $26.43 — likely an unrecorded bank fee or misposted journal entry (note Due to Shareholder $25.43 + Provision for Income Tax -$1.00 = $26.43, possibly related). Booked as a small equity adjustment pending investigation.</li>
+          <li><strong>2026 corp tax provision $61,673.</strong> Calculated as 26% × $237,205 pre-tax income (YTD $97,205 + $140K reclass). Replaces prior YTD-only provision of $25,273.</li>
+          <li><strong>Paid-in Capital removed.</strong> Prior version treated the $140K as a shareholder capital contribution — that was wrong. With the AP-to-revenue reclassification, there is no paid-in capital and <strong>no tax-free return of capital</strong> available. All $341,178 equity flows out as taxable dividend (15% Cdn WHT applies to the full amount).</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-label">Items Requiring Action</div>
         <ul class="notes-list">
+          <li><strong>$140K AP cleanup in QuickBooks</strong> — reverse the AP entry and book it as 2026 revenue (or deferred revenue if not yet earned). Document the journal entry rationale for the auditor.</li>
+          <li><strong>$26 bank reconciliation gap</strong> — investigate the difference between book and bank; suspect unrecorded fee or misposted Due to Shareholder/Provision entry.</li>
+          <li><strong>GST/HST on $140K</strong> — confirm whether the $140K reclassified revenue is GST/HST taxable. If yes, the GST/HST Payable will increase by ~$18,200 (13% HST) or ~$7,000 (5% GST), depending on jurisdiction and customer location.</li>
+          <li><strong>Tabs 3-5 updated to match.</strong> Distribution scenarios, Texas Corp comparison, and Wealth Plan now reflect $341,178 entirely as taxable dividend (15% WHT = $51,177 CAD / $37,359 USD). NIIT correctly computed as 3.8% × min(NII, MAGI − $250K MFJ threshold) = $5,588 USD on lump sum; $0 on 3-year spread.</li>
           <li><strong>GST/HST $15,956 payable</strong> — confirm remittance schedule with CRA.</li>
-          <li><strong>Form 5471 (US)</strong> — required annually for both shareholders. $10,000+ penalty for non-filing.</li>
+          <li><strong>Form 5471 (US)</strong> — required annually for both shareholders of EvolTech. $10,000+ penalty per missed year, per shareholder.</li>
+          <li><strong>FBAR / FinCEN Form 114</strong> — required for both spouses if they have signature authority over EvolTech's CA$343K+ bank account. Filed separately from tax return, due April 15 (auto-extended to Oct 15). $10,000+ civil penalty per non-willful violation; willful penalties can reach $100K+ or 50% of account value.</li>
+          <li><strong>Form 8938 (FATCA)</strong> — required to report specified foreign financial assets if aggregate value exceeds reporting thresholds ($150K end-of-year / $100K any time during year for MFJ filers living in the US). EvolTech stock interest qualifies.</li>
+          <li><strong>Form 1116 (Foreign Tax Credit)</strong> — claim FTC for the $37,359 USD Canadian WHT paid on dividends, to fully offset US tax on the dividend income.</li>
+          <li><strong>Form 8833 (Treaty-based Return Position)</strong> — disclose treaty position when claiming 15% WHT under US-Canada Article X (vs. 25% statutory).</li>
           <li><strong>GILTI high-tax exception</strong> — elect on 2026 return to shield retained earnings from US tax.</li>
           <li><strong>W-8BEN on file with EvolTech</strong> — required to obtain 15% treaty withholding rate (vs. 25% statutory).</li>
+          <li><strong>ITIN for wife (if no SSN)</strong> — required for MFJ filing. File Form W-7 with first joint return.</li>
         </ul>
       </div>
     </div>
@@ -1024,9 +1041,9 @@
 
     <div class="verdict">
       <div class="verdict-label">— THE BOTTOM LINE —</div>
-      <div class="verdict-headline">Spreading dividends across <em>three years</em> saves roughly <em class="no-convert">$3,947 USD</em> versus a lump sum.</div>
+      <div class="verdict-headline">Spreading dividends across <em>three years</em> saves roughly <em class="no-convert">$5,588 USD</em> in NIIT versus a lump sum.</div>
       <div class="verdict-body no-convert">
-        Both scenarios distribute the full <strong>CA$282,005</strong> (US$205,864 at 0.73 FX) in EvolTech retained earnings. The difference is entirely the <strong>3.8% Net Investment Income Tax</strong> — a US surtax on investment income above $250,000 MAGI for joint filers. Spreading the distribution keeps you under that threshold each year. <strong>Texas residency = $0 state tax.</strong> All scenario tables below are USD-native — toggle the currency switch in the header to view in CAD. Husband W2 of US$148,000 assumed; wife with no income; MFJ filing.
+        EvolTech's total equity of <strong>CA$341,178</strong> (US$249,060 at 0.73 FX) flows to you entirely as a <strong>taxable dividend</strong> drawn from retained earnings. With the $140K AP correctly reclassified to 2026 revenue (rather than treated as paid-in capital), there is <strong>no tax-free capital return component</strong> — the full distribution triggers 15% Canadian WHT + US NIIT. Spreading distribution over 3 years keeps you under the $250K NIIT threshold each year. <strong>Texas residency = $0 state tax.</strong> All scenario tables below are USD-native — toggle the currency switch in the header to view in CAD. Husband W2 of US$148,000 assumed; wife with no income; MFJ filing.
       </div>
     </div>
 
@@ -1036,13 +1053,13 @@
       <div class="scenario">
         <div class="scenario-num">SCENARIO 01</div>
         <h2 class="scenario-title">Lump <em>Sum</em></h2>
-        <div class="scenario-tagline">Distribute entire $205,864 in 2026.</div>
+        <div class="scenario-tagline">Distribute entire $249,060 in 2026.</div>
 
         <div class="card-label" style="margin-top:18px;">Single distribution</div>
         <div class="year-breakdown">
           <div class="year-pill">
             <div class="year-pill-label">2026</div>
-            <div class="year-pill-value">$205,864</div>
+            <div class="year-pill-value">$249,060</div>
           </div>
           <div class="year-pill" style="opacity:0.3;">
             <div class="year-pill-label">2027</div>
@@ -1054,15 +1071,27 @@
           </div>
         </div>
 
-        <div class="card-label" style="margin-top:22px;">Tax breakdown</div>
+        <div class="card-label" style="margin-top:22px;">Distribution components</div>
+        <div class="tax-breakdown">
+          <div class="tax-line">
+            <span class="label">Taxable dividend (entire amount)</span>
+            <span class="value">$249,060</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">Capital return (none — was misclassified)</span>
+            <span class="value">$0</span>
+          </div>
+        </div>
+
+        <div class="card-label" style="margin-top:18px;">Tax breakdown</div>
         <div class="tax-breakdown">
           <div class="tax-line subtle">
             <span class="label">Canadian corp tax (already paid)</span>
-            <span class="value">$29,837</span>
+            <span class="value">$45,021</span>
           </div>
           <div class="tax-line">
-            <span class="label">Canadian withholding @ 15%</span>
-            <span class="value">$30,880</span>
+            <span class="label">Canadian WHT @ 15% (full dividend)</span>
+            <span class="value">$37,359</span>
           </div>
           <div class="tax-line">
             <span class="label">US fed on W2 ($148K base)</span>
@@ -1073,8 +1102,8 @@
             <span class="value">$0</span>
           </div>
           <div class="tax-line">
-            <span class="label">US NIIT @ 3.8%</span>
-            <span class="value" style="color:var(--red);">$3,947</span>
+            <span class="label">US NIIT @ 3.8% (MAGI excess over $250K)</span>
+            <span class="value" style="color:var(--red);">$5,588</span>
           </div>
           <div class="tax-line">
             <span class="label">FICA on W2 (employee portion)</span>
@@ -1086,20 +1115,20 @@
           </div>
           <div class="tax-line total">
             <span class="label">Total 2026 tax burden</span>
-            <span class="value">$90,853</span>
+            <span class="value">$114,157</span>
           </div>
         </div>
 
         <div class="net-result">
           <div class="net-result-label">Net to family in 2026 (W2 + dividend)</div>
-          <div class="net-result-value">$292,848</div>
-          <div class="net-result-effective">From $148K W2 + $205,864 div = $353,864 gross</div>
+          <div class="net-result-value">$327,924</div>
+          <div class="net-result-effective">From $148K W2 + $249,060 distribution = $397,060 gross</div>
         </div>
 
         <div style="margin-top:14px; padding:12px; background:var(--paper); border:1px solid var(--ink); text-align:center;">
-          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">Net cash from $205,864 div alone</div>
-          <div style="font-size:18px; font-weight:600; color:var(--ink); margin-top:2px;">$171,037</div>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--muted); margin-top:4px;">vs. W2-only baseline of $121,811</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">Net cash from $249,060 distribution alone</div>
+          <div style="font-size:18px; font-weight:600; color:var(--ink); margin-top:2px;">$206,113</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--muted); margin-top:4px;">$249,060 div − $37,359 WHT − $5,588 NIIT</div>
         </div>
       </div>
 
@@ -1107,33 +1136,45 @@
       <div class="scenario recommended">
         <div class="scenario-num">SCENARIO 02</div>
         <h2 class="scenario-title">Three-Year <em>Spread</em></h2>
-        <div class="scenario-tagline">Distribute $68,621 each year, 2026–2028.</div>
+        <div class="scenario-tagline">Distribute $83,020 each year, 2026–2028.</div>
 
         <div class="card-label" style="margin-top:18px;">Annual distribution</div>
         <div class="year-breakdown">
           <div class="year-pill">
             <div class="year-pill-label">2026</div>
-            <div class="year-pill-value">$68,621</div>
+            <div class="year-pill-value">$83,020</div>
           </div>
           <div class="year-pill">
             <div class="year-pill-label">2027</div>
-            <div class="year-pill-value">$68,621</div>
+            <div class="year-pill-value">$83,020</div>
           </div>
           <div class="year-pill">
             <div class="year-pill-label">2028</div>
-            <div class="year-pill-value">$68,621</div>
+            <div class="year-pill-value">$83,020</div>
           </div>
         </div>
 
-        <div class="card-label" style="margin-top:22px;">Tax breakdown (3-year cumulative)</div>
+        <div class="card-label" style="margin-top:22px;">Distribution components (3-yr cumulative)</div>
+        <div class="tax-breakdown">
+          <div class="tax-line">
+            <span class="label">Taxable dividend (entire amount)</span>
+            <span class="value">$249,060</span>
+          </div>
+          <div class="tax-line zero">
+            <span class="label">Capital return (none — was misclassified)</span>
+            <span class="value">$0</span>
+          </div>
+        </div>
+
+        <div class="card-label" style="margin-top:18px;">Tax breakdown (3-year cumulative)</div>
         <div class="tax-breakdown">
           <div class="tax-line subtle">
             <span class="label">Canadian corp tax (already paid)</span>
-            <span class="value">$29,837</span>
+            <span class="value">$45,021</span>
           </div>
           <div class="tax-line">
-            <span class="label">Canadian withholding @ 15%</span>
-            <span class="value">$30,880</span>
+            <span class="label">Canadian WHT @ 15% (full dividend)</span>
+            <span class="value">$37,359</span>
           </div>
           <div class="tax-line">
             <span class="label">US fed on W2 ($148K × 3 yrs)</span>
@@ -1144,7 +1185,7 @@
             <span class="value">$0</span>
           </div>
           <div class="tax-line zero">
-            <span class="label">US NIIT @ 3.8% (under threshold)</span>
+            <span class="label">US NIIT @ 3.8% (under $250K threshold)</span>
             <span class="value" style="color:var(--green);">$0</span>
           </div>
           <div class="tax-line">
@@ -1157,20 +1198,20 @@
           </div>
           <div class="tax-line total">
             <span class="label">Total 3-year tax burden</span>
-            <span class="value">$139,284</span>
+            <span class="value">$160,947</span>
           </div>
         </div>
 
         <div class="net-result">
-          <div class="net-result-label">Net to family over 3 years (W2 + div)</div>
-          <div class="net-result-value">$540,418</div>
-          <div class="net-result-effective">From $444K W2 + $205,864 div = $649,864 gross</div>
+          <div class="net-result-label">Net to family over 3 years</div>
+          <div class="net-result-value">$577,134</div>
+          <div class="net-result-effective">From $444K W2 + $249,060 distribution = $693,060 gross</div>
         </div>
 
         <div style="margin-top:14px; padding:12px; background:var(--paper); border:1px solid var(--green); text-align:center;">
-          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">Net cash from $205,864 div alone</div>
-          <div style="font-size:18px; font-weight:600; color:var(--green); margin-top:2px;">$174,985</div>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--green); margin-top:4px;">+$3,947 vs Lump Sum (NIIT savings)</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);">Net cash from $249,060 distribution alone</div>
+          <div style="font-size:18px; font-weight:600; color:var(--green); margin-top:2px;">$211,701</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:var(--green); margin-top:4px;">+$5,588 vs Lump Sum (NIIT savings)</div>
         </div>
       </div>
     </div>
@@ -1185,35 +1226,35 @@
           <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">3-Year Spread</td>
           <td style="padding-bottom:10px; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right;">Δ Difference</td>
         </tr>
-        <tr><td>Canadian corp tax (26%)</td><td>$29,837</td><td>$29,837</td><td style="color:var(--muted);">$0</td></tr>
-        <tr><td>Canadian withholding (15%)</td><td>$30,880</td><td>$30,880</td><td style="color:var(--muted);">$0</td></tr>
+        <tr><td>Canadian corp tax (26%)</td><td>$45,021</td><td>$45,021</td><td style="color:var(--muted);">$0</td></tr>
+        <tr><td>Canadian WHT (15%, on full dividend)</td><td>$37,359</td><td>$37,359</td><td style="color:var(--muted);">$0</td></tr>
         <tr><td>US fed on W2 ($148K base/yr)</td><td>$14,867</td><td>$44,601 (3 yrs)</td><td style="color:var(--muted);">+$29,734*</td></tr>
         <tr><td>US fed on dividends (after FTC)</td><td class="positive">$0</td><td class="positive">$0</td><td style="color:var(--muted);">$0</td></tr>
-        <tr><td>US NIIT (3.8%)</td><td class="negative">$3,947</td><td class="positive">$0</td><td style="color:var(--green); font-weight:600;">−$3,947</td></tr>
+        <tr><td>US NIIT (3.8% × MAGI excess over $250K)</td><td class="negative">$5,588</td><td class="positive">$0</td><td style="color:var(--green); font-weight:600;">−$5,588</td></tr>
         <tr><td>FICA on W2</td><td>$11,322</td><td>$33,966 (3 yrs)</td><td style="color:var(--muted);">+$22,644*</td></tr>
         <tr><td>Texas state tax</td><td class="positive">$0</td><td class="positive">$0</td><td style="color:var(--muted);">$0</td></tr>
         <tr class="total">
           <td>Total tax (all sources)</td>
-          <td>$90,853</td>
-          <td>$139,284</td>
-          <td style="color:var(--muted);">+$48,431*</td>
+          <td>$114,157</td>
+          <td>$160,947</td>
+          <td style="color:var(--muted);">+$46,790*</td>
         </tr>
-        <tr><td>Family gross (W2 + div)</td><td>$353,864 (1 yr)</td><td>$649,864 (3 yrs)</td><td style="color:var(--muted);">—</td></tr>
+        <tr><td>Family gross (W2 + dividend)</td><td>$397,060 (1 yr)</td><td>$693,060 (3 yrs)</td><td style="color:var(--muted);">—</td></tr>
         <tr class="total" style="border-bottom:3px double var(--green);">
           <td>Net to family (after all tax)</td>
-          <td style="color:var(--green);">$292,848 (1 yr)</td>
-          <td style="color:var(--green);">$540,418 (3 yrs)</td>
+          <td style="color:var(--green);">$327,924 (1 yr)</td>
+          <td style="color:var(--green);">$577,134 (3 yrs)</td>
           <td style="color:var(--muted);">—</td>
         </tr>
         <tr style="border:none;">
-          <td style="padding-top:8px; color:var(--muted); font-style:italic; font-size:13px;">Net cash from $205,864 div alone</td>
-          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">$171,037</td>
-          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">$174,985</td>
-          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:700;">+$3,947</td>
+          <td style="padding-top:8px; color:var(--muted); font-style:italic; font-size:13px;">Net cash from $249,060 distribution alone</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">$206,113</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">$211,701</td>
+          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:700;">+$5,588</td>
         </tr>
       </table>
       <div class="no-convert" style="font-size:11px; line-height:1.5; color:var(--muted); margin-top:14px; font-family:'JetBrains Mono',monospace;">
-        *Δ shows additional W2 tax over 3 years vs 1 year (because the spread option captures 3 years of W2). The fair comparison is "net cash from dividend alone" at the bottom — that's the apples-to-apples number. All amounts USD-native. Original CAD figures: CA$282,005 (distributable), CA$40,873 (Cdn corp tax), CA$42,301 (Cdn WHT). Toggle currency button at top to view all in CAD.
+        *Δ shows additional W2 tax over 3 years vs 1 year (because the spread option captures 3 years of W2). The fair comparison is "net cash from distribution alone" at the bottom — that's the apples-to-apples number. All amounts USD-native. Original CAD figures: total equity CA$341,178 (entirely retained earnings — no paid-in capital), CA$61,673 Cdn corp tax (already accrued, includes tax on the $140K AP-to-revenue reclass), CA$51,177 Cdn WHT @ 15% on full dividend. Toggle currency button at top to view all in CAD.
       </div>
     </div>
 
@@ -1246,7 +1287,7 @@
   <!-- ============================================ -->
   <!-- TAB 3: TEXAS CORP STRATEGY                   -->
   <!-- ============================================ -->
-  <section class="panel" id="panel-texascorp">
+  <section class="panel" id="panel-texascorp" data-ccy="USD">
 
     <div class="verdict">
       <div class="verdict-label">— THE BOTTOM LINE —</div>
@@ -1276,44 +1317,43 @@
         <div style="font-size:12px; line-height:1.55; color:var(--muted);">Form 2553 (S-corp election) for retroactive 2026 treatment due by ~<strong>March 15, 2026</strong>. Doing nothing keeps default disregarded SMLLC.</div>
       </div>
 
-      <div class="card">
-        <div class="card-label">EvolTech 2026 — With LLC</div>
+      <div class="card" data-ccy="CAD">
+        <div class="card-label">EvolTech 2026 — With LLC (updated)</div>
         <table class="statement">
-          <tr><td>YTD income (Apr 30)</td><td>$97,205</td></tr>
-          <tr><td>Plus: remaining 2026 income</td><td>$60,000</td></tr>
-          <tr class="subtotal"><td>2026 pre-tax (before LLC)</td><td>$157,205</td></tr>
+          <tr><td>YTD income incl. $140K reclass</td><td>$237,205</td></tr>
+          <tr class="subtotal"><td>2026 pre-tax (before LLC)</td><td>$237,205</td></tr>
           <tr class="adjusted"><td>Less: 2026 LLC invoice</td><td>−$160,000</td></tr>
-          <tr class="subtotal"><td>Adjusted pre-tax (loss)</td><td class="negative">−$2,795</td></tr>
-          <tr class="indent"><td>Canadian corp tax @ 26%</td><td class="positive">$0</td></tr>
-          <tr><td>2026 after-tax addition</td><td>$0</td></tr>
-          <tr class="indent"><td>NOL carryforward</td><td>$2,795</td></tr>
+          <tr class="subtotal"><td>Adjusted pre-tax</td><td>$77,205</td></tr>
+          <tr class="indent"><td>Canadian corp tax @ 26%</td><td class="negative">−$20,073</td></tr>
+          <tr><td>2026 after-tax addition</td><td>$57,132</td></tr>
           <tr><td>Plus prior years RE</td><td>$165,673</td></tr>
-          <tr class="total"><td>EvolTech distributable RE</td><td>$165,673</td></tr>
+          <tr class="total"><td>EvolTech distributable RE</td><td>$222,805</td></tr>
         </table>
+        <div style="font-size:11px; color:var(--muted); margin-top:8px; font-style:italic;">All values CAD. Hypothetical scenario only — LLC path rejected on visa grounds.</div>
       </div>
 
       <div class="card">
         <div class="card-label">Canadian Corp Tax Savings</div>
-        <div style="font-size:14px; line-height:1.5; margin-bottom:14px;">The LLC strategy reduces EvolTech's Canadian corporate tax across both years. With a $160K invoice in 2026, EvolTech goes to a small loss — eliminating 2026 corp tax entirely.</div>
+        <div style="font-size:14px; line-height:1.5; margin-bottom:14px;">The hypothetical LLC strategy would reduce EvolTech's Canadian corporate tax. With a CA$160K invoice in 2026, EvolTech's $237,205 pre-tax income (incl. $140K reclass) reduces to $77,205 — partial offset, not full elimination.</div>
 
         <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dotted rgba(28,25,23,0.2); font-size:13px;">
           <span>2025 saved (already realized)</span>
           <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--green);">$36,400</span>
         </div>
         <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dotted rgba(28,25,23,0.2); font-size:13px;">
-          <span>2026 saved (full offset)</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--green);">$40,873</span>
+          <span>2026 saved (CA$160K × 26%)</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--green);">$41,600</span>
         </div>
         <div style="display:flex; justify-content:space-between; padding:14px 0; border-top:2px solid var(--ink); border-bottom:3px double var(--ink); margin-top:8px; font-weight:700;">
           <span>2-year total at corp level</span>
-          <span style="font-family:'JetBrains Mono',monospace; color:var(--green);">$77,273</span>
+          <span style="font-family:'JetBrains Mono',monospace; color:var(--green);">$78,000</span>
         </div>
 
         <div class="stat-divider"></div>
 
-        <div class="card-label" style="margin-bottom:6px;">Effective Cdn rate on $300K</div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">0%</div>
-        <div class="stat-sub" style="margin-top:4px;">Income shifted out of Canada<br/>via deductible service invoice.</div>
+        <div class="card-label" style="margin-bottom:6px;">But… visa-incompatible</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:600; color:var(--red);">Not pursuing</div>
+        <div class="stat-sub" style="margin-top:4px;">2026 invoice cancelled per visa<br/>compliance — see Decisions Made.</div>
       </div>
     </div>
 
@@ -1519,11 +1559,12 @@
         <tr><td>Husband W2</td><td>$148,000</td><td>$148,000</td><td>$148,000</td><td>$148,000</td></tr>
         <tr><td>LLC ordinary income (Sched C / K-1+W2)</td><td>$0</td><td>$116,800</td><td>$114,333</td><td>$0</td></tr>
         <tr><td>LLC qualified dividend</td><td>$0</td><td>$0</td><td>$0</td><td>$92,272</td></tr>
-        <tr><td>EvolTech dividend (CAD→USD)</td><td>$205,864</td><td>$120,941</td><td>$120,941</td><td>$120,941</td></tr>
-        <tr style="border-bottom:1px solid var(--ink);"><td><strong>Family gross receives</strong></td><td><strong>$353,864</strong></td><td><strong>$385,741</strong></td><td><strong>$383,274</strong></td><td><strong>$361,213</strong></td></tr>
+        <tr><td>EvolTech capital return (tax-free)</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
+        <tr><td>EvolTech taxable dividend</td><td>$249,060</td><td>$120,941</td><td>$120,941</td><td>$120,941</td></tr>
+        <tr style="border-bottom:1px solid var(--ink);"><td><strong>Family gross receives</strong></td><td><strong>$397,060</strong></td><td><strong>$385,741</strong></td><td><strong>$383,274</strong></td><td><strong>$361,213</strong></td></tr>
 
         <tr style="border-bottom:1px dotted rgba(28,25,23,0.2);"><td colspan="5" style="padding-top:14px; padding-bottom:6px; font-weight:600; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em;">Entity-level taxes (info only — paid before family receipt)</td></tr>
-        <tr><td>Canadian corp tax (CAD→USD)</td><td>$29,837</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
+        <tr><td>Canadian corp tax (CAD→USD)</td><td>$45,021</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
         <tr><td>US fed corp tax (21%)</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td class="negative">$24,528</td></tr>
 
         <tr style="border-bottom:1px dotted rgba(28,25,23,0.2);"><td colspan="5" style="padding-top:14px; padding-bottom:6px; font-weight:600; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em;">Personal-level taxes (2026)</td></tr>
@@ -1532,20 +1573,20 @@
         <tr><td>US fed on LLC qual div (15%)</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td>$13,841</td></tr>
         <tr><td>SE / Add'l FICA on LLC</td><td class="positive">$0</td><td>$3,261</td><td>$4,934</td><td class="positive">$0</td></tr>
         <tr><td>FICA on main W2</td><td>$11,322</td><td>$11,322</td><td>$11,322</td><td>$11,322</td></tr>
-        <tr><td>Canadian WHT 15% (on USD-equiv div)</td><td>$30,880</td><td>$18,141</td><td>$18,141</td><td>$18,141</td></tr>
+        <tr><td>Canadian WHT 15% (on full dividend)</td><td>$37,359</td><td>$18,141</td><td>$18,141</td><td>$18,141</td></tr>
         <tr><td>US fed on EvolTech div (FTC offset)</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
-        <tr><td>US NIIT (3.8%)</td><td>$3,947</td><td>$4,596</td><td>$4,596</td><td>$4,226</td></tr>
+        <tr><td>US NIIT (3.8% × MAGI excess over $250K)</td><td>$5,588</td><td>$4,596</td><td>$4,596</td><td>$4,226</td></tr>
         <tr><td>Texas state tax</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td><td class="positive">$0</td></tr>
         <tr class="total">
           <td>Total personal tax</td>
-          <td>$61,016</td>
+          <td>$69,136</td>
           <td>$78,340</td>
           <td>$79,421</td>
           <td>$62,397</td>
         </tr>
         <tr class="total" style="border-bottom:3px double var(--green);">
           <td><strong>Net to family (2026)</strong></td>
-          <td>$292,848</td>
+          <td>$327,924</td>
           <td style="color:var(--gold); font-weight:700;">$307,401</td>
           <td style="color:var(--green);">$303,853</td>
           <td style="color:var(--green);">$298,816</td>
@@ -1560,16 +1601,9 @@
         <tr style="border:none;">
           <td style="padding-top:8px; color:var(--muted); font-style:italic; font-size:12px;">Benefit vs. no-LLC baseline (2026)</td>
           <td style="padding-top:8px; color:var(--muted); text-align:right;">—</td>
-          <td style="padding-top:8px; color:var(--gold); text-align:right; font-weight:700;">+$14,553</td>
-          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">+$11,005</td>
-          <td style="padding-top:8px; color:var(--green); text-align:right; font-weight:600;">+$5,968</td>
-        </tr>
-        <tr style="border:none;">
-          <td style="padding-top:4px; color:var(--muted); font-style:italic; font-size:12px;">2025 $140K invoice savings (already realized)</td>
-          <td style="padding-top:4px; color:var(--muted); text-align:right;">—</td>
-          <td style="padding-top:4px; color:var(--green); text-align:right; font-weight:600;">+$26,572</td>
-          <td style="padding-top:4px; color:var(--green); text-align:right; font-weight:600;">+$26,572</td>
-          <td style="padding-top:4px; color:var(--green); text-align:right; font-weight:600;">+$26,572</td>
+          <td style="padding-top:8px; color:var(--red); text-align:right; font-weight:700;">−$20,523</td>
+          <td style="padding-top:8px; color:var(--red); text-align:right; font-weight:600;">−$24,071</td>
+          <td style="padding-top:8px; color:var(--red); text-align:right; font-weight:600;">−$29,108</td>
         </tr>
         <tr style="border:none;">
           <td style="padding-top:4px; color:var(--muted); font-style:italic; font-size:12px;">Compliance overhead (annual)</td>
@@ -1580,7 +1614,7 @@
         </tr>
       </table>
       <div class="no-convert" style="font-size:11px; line-height:1.5; color:var(--muted); margin-top:14px; font-family:'JetBrains Mono',monospace;">
-        2026-only view, all amounts USD-native (toggle to view in CAD). EvolTech amounts converted from CAD at 0.73. Original CAD figures: CA$282,005 (No LLC dist), CA$165,673 (LLC scenarios dist), CA$40,873 (Cdn corp tax), CA$42,301 (full Cdn WHT), CA$24,851 (Cdn WHT on $165K div), CA$160,000 (LLC invoice). 2025 already-realized savings of CA$36,400 = US$26,572. <strong>Despite SMLLC having the lowest tax bill, all three LLC paths fail the visa test.</strong>
+        2026-only view, all amounts USD-native (toggle to view in CAD). EvolTech amounts converted from CAD at 0.73. Updated CAD figures: CA$341,178 total equity for No-LLC (entirely RE — paid-in capital removed since the $140K was 2026 revenue, not a shareholder contribution), CA$165,673 prior-years-only RE for LLC scenarios, CA$61,673 Cdn corp tax (No-LLC, on $237,205 incl. $140K reclass), CA$51,177 full Cdn WHT, CA$24,851 Cdn WHT on prior-RE-only div. <strong>The No-LLC baseline now nets MORE than any LLC path</strong> because the $140K is now correctly recognized as Cdn-corp-taxed revenue distributed via 15% WHT — better than running the same dollars through US ordinary rates via Schedule C. All three LLC paths still fail the visa test, and the LLC scenario tax assumptions (offsetting $160K hypothetical invoice) need re-validation if reconsidered.
       </div>
     </div>
 
@@ -1615,13 +1649,13 @@
   <!-- ============================================ -->
   <!-- TAB 4: WEALTH PLAN                           -->
   <!-- ============================================ -->
-  <section class="panel" id="panel-wealth">
+  <section class="panel" id="panel-wealth" data-ccy="USD">
 
     <div class="verdict">
       <div class="verdict-label">— STRATEGIC RECOMMENDATION —</div>
       <div class="verdict-headline">Distribute everything. Invest <em>personally</em>. Freeze Kunjara Labs. Wind down EvolTech when ready.</div>
       <div class="verdict-body">
-        Public market investing is the goal, not real estate. The proposed "C-corp + retain + invest passively" structure looks attractive on the surface but triggers <strong>Personal Holding Company (PHC) tax</strong> — a 20% surcharge on top of 21% federal corp tax = <strong>~41% effective rate</strong> on investment returns, every year. C-corps also lose long-term capital gains preference. The right answer is the boring one: distribute EvolTech's retained earnings into your personal hands at 15% qualified dividend rates (lump sum nets <strong>~$402K</strong> in 2026), then deploy whatever you don't spend into tax-advantaged retirement accounts and a personal taxable brokerage. <strong>Long-term: this beats the C-corp wrapper by 6-figures over 10 years.</strong>
+        Public market investing is the goal, not real estate. The proposed "C-corp + retain + invest passively" structure looks attractive on the surface but triggers <strong>Personal Holding Company (PHC) tax</strong> — a 20% surcharge on top of 21% federal corp tax = <strong>~41% effective rate</strong> on investment returns, every year. C-corps also lose long-term capital gains preference. The right answer is the boring one: distribute EvolTech's full equity of <strong>$249,060 USD ($341,178 CAD), entirely as a taxable dividend</strong>, into your personal hands. Combined with W2, lump sum nets <strong>~$328K</strong> in 2026. Then deploy whatever you don't spend into tax-advantaged retirement accounts and a personal taxable brokerage. <strong>Long-term: this beats the C-corp wrapper by 6-figures over 10 years.</strong>
       </div>
     </div>
 
@@ -1637,13 +1671,13 @@
           <div class="card-label">Lump Sum Distribution Path</div>
           <table class="statement" style="font-size:13px;">
             <tr><td>Husband W2 gross</td><td>$148,000</td></tr>
-            <tr><td>EvolTech distribution (full)</td><td>$205,864</td></tr>
-            <tr class="subtotal"><td>Total 2026 gross</td><td>$353,864</td></tr>
-            <tr class="indent"><td>Less: Canadian WHT 15%</td><td class="negative">−$30,880</td></tr>
+            <tr class="indent"><td>EvolTech taxable dividend (full equity)</td><td>$249,060</td></tr>
+            <tr class="subtotal"><td>Total 2026 gross</td><td>$397,060</td></tr>
+            <tr class="indent"><td>Less: Canadian WHT 15% (full dividend)</td><td class="negative">−$37,359</td></tr>
             <tr class="indent"><td>Less: US fed on W2</td><td class="negative">−$14,867</td></tr>
-            <tr class="indent"><td>Less: NIIT 3.8%</td><td class="negative">−$3,947</td></tr>
+            <tr class="indent"><td>Less: NIIT 3.8% (MAGI excess only)</td><td class="negative">−$5,588</td></tr>
             <tr class="indent"><td>Less: FICA on W2</td><td class="negative">−$11,322</td></tr>
-            <tr class="total"><td>Net cash to personal accounts</td><td style="color:var(--green); font-weight:700;">$292,848</td></tr>
+            <tr class="total"><td>Net cash to personal accounts</td><td style="color:var(--green); font-weight:700;">$327,924</td></tr>
           </table>
         </div>
 
@@ -1651,21 +1685,21 @@
           <div class="card-label">3-Year Spread Path (per year)</div>
           <table class="statement" style="font-size:13px;">
             <tr><td>Husband W2 gross</td><td>$148,000</td></tr>
-            <tr><td>EvolTech distribution (1/3)</td><td>$68,621</td></tr>
-            <tr class="subtotal"><td>Annual gross</td><td>$216,621</td></tr>
-            <tr class="indent"><td>Less: Canadian WHT 15%</td><td class="negative">−$10,293</td></tr>
+            <tr class="indent"><td>EvolTech dividend (1/3 of $249,060)</td><td>$83,020</td></tr>
+            <tr class="subtotal"><td>Annual gross</td><td>$231,020</td></tr>
+            <tr class="indent"><td>Less: Canadian WHT 15%</td><td class="negative">−$12,453</td></tr>
             <tr class="indent"><td>Less: US fed on W2</td><td class="negative">−$14,867</td></tr>
-            <tr class="indent zero"><td>Less: NIIT (under threshold)</td><td>$0</td></tr>
+            <tr class="indent zero"><td>Less: NIIT (under $250K threshold)</td><td>$0</td></tr>
             <tr class="indent"><td>Less: FICA on W2</td><td class="negative">−$11,322</td></tr>
-            <tr class="total"><td>Annual net cash</td><td style="color:var(--green); font-weight:700;">$180,139</td></tr>
-            <tr><td colspan="2" style="padding-top:8px; font-size:12px; color:var(--muted); font-style:italic;">3-year cumulative: $540,418</td></tr>
+            <tr class="total"><td>Annual net cash</td><td style="color:var(--green); font-weight:700;">$192,378</td></tr>
+            <tr><td colspan="2" style="padding-top:8px; font-size:12px; color:var(--muted); font-style:italic;">3-year cumulative: $577,134</td></tr>
           </table>
         </div>
       </div>
 
       <div style="margin-top:18px; padding:14px; background:var(--paper); border:1px solid var(--ink);">
         <div style="font-size:13px; line-height:1.5;">
-          <strong>This is the actual after-tax cash that lands in personal accounts.</strong> Whatever portion you don't spend on living expenses is available for tax-advantaged retirement accounts and taxable brokerage investing. The 3-year spread saves $3,947 in NIIT vs. lump sum — both paths produce essentially the same wealth-building capacity.
+          <strong>This is the actual after-tax cash that lands in personal accounts.</strong> Whatever portion you don't spend on living expenses is available for tax-advantaged retirement accounts and taxable brokerage investing. The 3-year spread saves $5,588 in NIIT vs. lump sum — both paths produce essentially the same wealth-building capacity. <strong>Total EvolTech distribution of $249,060 USD ($341,178 CAD), entirely taxable dividend</strong> — no tax-free capital return component (the previously assumed $139,999 paid-in capital was actually 2026 revenue, now correctly classified).
         </div>
       </div>
     </div>
